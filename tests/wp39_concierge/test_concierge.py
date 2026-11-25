@@ -33,7 +33,8 @@ EN, IT, TA = Language.EN, Language.IT, Language.TA
 def w(mem, verifier):
     with mem.backend.tenant(mem.tenant.id) as tx:
         claims = seed(tx, mem.clock, mem.tenant.id, mem.founder.id)
-        con = Concierge(tx, mem.tenant.id, mem.clock, RateLimiter(mem.clock, per_visitor=100, per_client=1000, handovers_per_visitor=100))
+        con = Concierge(tx, mem.tenant.id, mem.clock, RateLimiter(
+            mem.clock, per_visitor=100, per_client=1000, handovers_per_visitor=100))
         con.who = {"actor": HumanActor(id=mem.founder.id, tenant_id=mem.tenant.id, session_id="live"),
                    "verifier": verifier}
         con.claims = claims
