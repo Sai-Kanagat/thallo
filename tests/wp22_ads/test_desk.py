@@ -170,7 +170,8 @@ def test_only_the_choke_points_can_activate_or_raise():
     src = "\n".join(f.read_text() for f in (root / "ads").glob("*.py"))
     src += (root.parent / "api" / "ads.py").read_text()
     body = src[src.index("def _settle_apply"):src.index("def _paused")]
-    assert len(re.findall(r"update\(.*AdState\.ACTIVE", src)) == len(re.findall(r"update\(.*AdState\.ACTIVE", body)) == 2
+    writes = r"update\(.*AdState\.ACTIVE"
+    assert len(re.findall(writes, src)) == len(re.findall(writes, body)) == 2
     assert len(re.findall(r"update\(.*daily_budget=(?!Decimal\(0\))", src)) == 1
     assert src.count("c.AdsAction.APPLY_SIGNED") == 1
     prov = "\n".join(f.read_text() for f in (root / "providers" / "ads").glob("*.py"))
