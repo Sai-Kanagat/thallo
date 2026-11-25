@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import secrets
 from collections.abc import Callable
 from datetime import datetime
 from typing import Any
@@ -108,7 +109,7 @@ def _unsent(r: Row, target: str, now: datetime) -> Row | None:
 
 
 def _token(r: Row, target: str, now: datetime) -> Row:
-    r["token"] = hashlib.sha256(f"{target}:{r['token']}".encode()).hexdigest()
+    r["token"] = secrets.token_hex(32)  # never derived from the file: whoever holds it could compute it
     return r
 
 

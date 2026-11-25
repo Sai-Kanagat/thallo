@@ -17,8 +17,8 @@ person sets on a row; serving the page to the public is the web app's job and re
 """
 from __future__ import annotations
 
-import io
 import tempfile
+import threading
 import zipfile
 from pathlib import Path
 
@@ -26,7 +26,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import Response
 from pydantic import BaseModel, ConfigDict, Field
 
-from api.context import PLAN_READERS, PLANNERS, member, services
+from api.context import PLAN_READERS, PLANNERS, Services, member, services
 from api.errors import ApiError, bad_request, not_found
 from thallo.contracts.actors import HumanOnlyViolation
 from thallo.contracts.ids import is_id
@@ -37,7 +37,9 @@ from thallo.reports import targets as tg
 from thallo.reports.records import ReportReceipt
 
 router = APIRouter(prefix="/api/reports")
-MAX_ZIP = 200 * 1024 * 1024
+MAX_EXPORT = 200 * 1024 * 1024  # uncompressed
+_exporting: set[str] = set()  # tenants with an export running in this process
+_exporting_lock = threading.Lock()
 
 
 class ShownBody(BaseModel):
@@ -155,21 +157,34 @@ def export(request: Request) -> Response:
     if not ctx.interactive:
         raise ApiError(403, "human_only", "a full export is for a person in a live session")
     svc = services(request)
-    with tempfile.TemporaryDirectory() as tmp, svc.backend.tenant(ctx.tenant_id) as tx:
-        folder = Path(tmp) / "export"
+    with _exporting_lock:
+        if ctx.tenant_id in _exporting:
+            raise ApiError(409, "export_running", "an export is already running for this client")
+        _exporting.add(ctx.tenant_id)
+    try:
+        data = _zip(svc, ctx.tenant_id)
+    finally:
+        with _exporting_lock:
+            _exporting.discard(ctx.tenant_id)
+    return Response(data, media_type="application/zip",
+                    headers={"Content-Disposition": 'attachment; filename="client-export.zip"'})
+
+
+def _zip(svc: Services, tenant_id: str) -> bytes:
+    """Built on disk under the size cap, so an oversized client is refused before it fills memory."""
+    with tempfile.TemporaryDirectory() as tmp, svc.backend.tenant(tenant_id) as tx:
+        folder, packed = Path(tmp) / "export", Path(tmp) / "export.zip"
         try:
-            ex.export_client(tx, svc.backend.blobs, folder, svc.clock.now())
+            ex.export_client(tx, svc.backend.blobs, folder, svc.clock.now(), max_bytes=MAX_EXPORT)
+        except ex.ExportTooLarge as exc:
+            raise ApiError(413, "too_large", str(exc)) from None
         except ex.ExportError as exc:
             raise ApiError(500, "export_incomplete", str(exc)[:300]) from None
-        buf = io.BytesIO()
-        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        with zipfile.ZipFile(packed, "w", zipfile.ZIP_DEFLATED) as z:
             for f in sorted(folder.rglob("*")):
                 if f.is_file():
                     z.write(f, f.relative_to(folder).as_posix())
-        if buf.tell() > MAX_ZIP:
-            raise ApiError(413, "too_large", "the export is too large to download in one piece")
-    return Response(buf.getvalue(), media_type="application/zip",
-                    headers={"Content-Disposition": 'attachment; filename="client-export.zip"'})
+        return packed.read_bytes()
 
 
 __all__ = ["router"]

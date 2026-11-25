@@ -59,7 +59,38 @@ def do_export(world, tmp_path, name="exp") -> Path:  # noqa: ANN001
 def do_import(world, tenant, src):  # noqa: ANN001, ANN201
     with world.svc.backend.tenant(tenant.id) as tx:
         return ex.import_client(tx, world.svc.backend.blobs, src, world.clock.now(),
-                                actor=human_for(tenant))
+                                actor=human_for(tenant), allow_identities=identities(src))
+
+
+def identities(src) -> frozenset[str]:  # noqa: ANN001
+    path = Path(src) / "tables" / "app_user.jsonl"
+    return frozenset(json.loads(x)["identity_id"] for x in path.read_text().splitlines()) if path.exists() else frozenset()
+
+
+def test_an_export_never_grants_membership_by_itself(world, tmp_path):
+    seed_source(world)
+    dest = do_export(world, tmp_path)
+    tenant = new_tenant(world)
+    before = counts(world, tenant)
+    with pytest.raises(ex.ImportRefused, match="not members here"), world.svc.backend.tenant(tenant.id) as tx:
+        ex.import_client(tx, world.svc.backend.blobs, dest, world.clock.now(), actor=human_for(tenant))
+    assert counts(world, tenant) == before
+
+
+def test_the_size_cap_stops_the_export_while_writing(world, tmp_path):
+    with pytest.raises(ex.ExportTooLarge):
+        with tx_of(world, world.a) as tx:
+            ex.export_client(tx, world.svc.backend.blobs, tmp_path / "big", world.clock.now(), max_bytes=100)
+    assert sum(f.stat().st_size for f in (tmp_path / "big").rglob("*") if f.is_file()) <= 100
+
+
+def test_live_unsubscribe_tokens_never_leave():
+    from thallo.contracts.testing.samples import _id
+    from thallo.extensions.newsletter.records import NewsletterSubscriber
+    live = secrets.token_hex(32)
+    row = NewsletterSubscriber(id=_id(1), created_at="2026-01-01T00:00:00Z", tenant_id=_id(2), person_id=_id(3),
+                               consent_id=_id(4), recipient="a@b.test", token=live)
+    assert live not in json.dumps(ex._exported_row("newsletter_subscriber", row))
 
 
 def human_for(tenant):  # noqa: ANN001, ANN201

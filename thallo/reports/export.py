@@ -46,6 +46,9 @@ from thallo.trust.audit import verify_chain
 FORMAT = "thallo-client-export"
 VERSION = 1
 MAX_MANIFEST = 5 * 1024 * 1024
+# Live credentials inside exported tables: written as zeros, and replaced on import.
+REDACTED = {"newsletter_subscriber": ("token",)}
+REDACTED_VALUE = "0" * 64
 _SHA = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -67,8 +70,35 @@ def _line(row: dict) -> bytes:
 
 # ------------------------------------------------------------------ export
 
-def export_client(tx: Any, blobs: Any, dest: Path | str, now: datetime) -> dict:
-    """Write the whole client under `dest` (absent or empty) and return the manifest."""
+class ExportTooLarge(ExportError):
+    pass
+
+
+class _Budget:
+    """Bytes an export may still write. None means no limit (the operator's own run)."""
+
+    def __init__(self, limit: int | None) -> None:
+        self.left = limit
+
+    def take(self, size: int) -> None:
+        if self.left is None:
+            return
+        if size > self.left:
+            raise ExportTooLarge("the export is too large to download in one piece")
+        self.left -= size
+
+
+def _exported_row(name: str, row: Any) -> dict:
+    out = row.model_dump(mode="json")
+    for column in REDACTED.get(name, ()):
+        out[column] = REDACTED_VALUE
+    return out
+
+
+def export_client(tx: Any, blobs: Any, dest: Path | str, now: datetime, *, max_bytes: int | None = None) -> dict:
+    """Write the whole client under `dest` (absent or empty) and return the manifest. Past
+    `max_bytes` (uncompressed) it stops before writing the file that would not fit."""
+    budget = _Budget(max_bytes)
     dest = Path(dest)
     if dest.is_symlink() or (dest.exists() and (not dest.is_dir() or any(dest.iterdir()))):
         raise ExportError("the destination must be a new or empty folder")
@@ -89,7 +119,8 @@ def export_client(tx: Any, blobs: Any, dest: Path | str, now: datetime) -> dict:
             rows: list = list(tx.audit.store.entries(tenant_id))
         else:
             rows = tx.list_all(model)
-        body = b"".join(_line(r.model_dump(mode="json")) for r in rows)
+        body = b"".join(_line(_exported_row(name, r)) for r in rows)
+        budget.take(len(body))
         rel = f"tables/{name}.jsonl"
         (dest / rel).write_bytes(body)
         manifest["tables"][name] = {"file": rel, "rows": len(rows), "sha256": _sha(body)}
@@ -104,6 +135,7 @@ def export_client(tx: Any, blobs: Any, dest: Path | str, now: datetime) -> dict:
                     raise ExportError(f"media {m.id}: its file cannot be read ({type(exc).__name__})") from None
                 if _sha(data) != m.sha256:
                     raise ExportError(f"media {m.id}: the file does not match its recorded hash")
+                budget.take(len(data))
                 path = f"media/{m.sha256}.bin"
                 (dest / path).write_bytes(data)
                 manifest["media"].append({"id": m.id, "sha256": m.sha256, "size": len(data), "file": path,
@@ -269,8 +301,13 @@ def _insert(tx: Any, row: Any) -> None:
     tx.insert(row)
 
 
-def import_client(tx: Any, blobs: Any, src: Path | str, now: datetime, *, actor: Actor) -> dict:  # noqa: PLR0915
-    """Restore an export into the (empty) client this transaction is scoped to. All or nothing."""
+def import_client(tx: Any, blobs: Any, src: Path | str, now: datetime, *, actor: Actor,  # noqa: PLR0915
+                  allow_identities: frozenset[str] = frozenset()) -> dict:
+    """Restore an export into the (empty) client this transaction is scoped to. All or nothing.
+
+    A restored `app_user` row is a working membership: that identity could sign in to this client. So
+    the file never grants one. Every identity in it must already be a member here, or be named by
+    the caller in `allow_identities`; anything else refuses the import before a row is written."""
     ex = load_export(src)
     target = tx.tenant_id
     if ex.source == target:
@@ -282,6 +319,9 @@ def import_client(tx: Any, blobs: Any, src: Path | str, now: datetime, *, actor:
         if tx.list_all(models[name]):
             raise ImportRefused(f"the client is not empty: {name} already has rows")
     existing_users = {u.identity_id: u for u in tx.list_all(AppUser)}
+    strangers = {r.get("identity_id") for r in ex.rows["app_user"]} - set(existing_users) - allow_identities
+    if strangers:
+        raise ImportRefused(f"{len(strangers)} people in this export are not members here and were not allowed")
     ids: dict[str, str] = {ex.source: target}
     skip_users: set[str] = set()
     for name in tb.EXPORTED:
@@ -340,5 +380,5 @@ def import_client(tx: Any, blobs: Any, src: Path | str, now: datetime, *, actor:
             "skipped_users": len(skip_users), "not_restored": not_restored}
 
 
-__all__ = ["ExportError", "FORMAT", "ImportRefused", "VERSION", "export_client", "import_client", "load_export",
-           "remap_id"]
+__all__ = ["ExportError", "ExportTooLarge", "FORMAT", "ImportRefused", "VERSION", "export_client", "import_client",
+           "load_export", "remap_id"]
