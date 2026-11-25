@@ -27,6 +27,8 @@ Decision table (table: columns -> decision):
   gbp_decision        whole table archive only (an old approval of a post)
   crm_sync_record     history of what was synced; stays (a sync needs a new run)
   tracked_link        new slug (slugs are public and global), no WhatsApp code
+  concierge_setting   enabled -> off, sign-off cleared (a person switches it on again)
+  concierge_topic     active -> False (a person approves each topic again)
   claim               verified stays: evidence, not authority. A publish still needs a new approval and a gate pass
   consent             stays: a record of what was agreed. Every send still needs its own approval
   other state columns see KEPT: reviewed, none of them sends, spends, posts or signs
@@ -161,6 +163,11 @@ def _link(r: Row, target: str, now: datetime) -> Row:
     return r
 
 
+def _concierge(r: Row, target: str, now: datetime) -> Row:
+    r.update(enabled=False, enabled_by=None, enabled_at=None)
+    return r
+
+
 RULES: dict[str, tuple[tuple[str, ...], Rule]] = {
     "approval": (("voided_at", "approved_at", "approver_id"), _approval),
     "report_receipt": (("state", "approved_by", "approved_at"), _receipt),
@@ -183,6 +190,8 @@ RULES: dict[str, tuple[tuple[str, ...], Rule]] = {
     "decision_proposal": (("state", "signed_by", "signed_at"), _decision),
     "rule_proposal": (("state",), _rule_proposal),
     "tracked_link": (("slug",), _link),
+    "concierge_setting": (("enabled",), _concierge),
+    "concierge_topic": (("active",), _inactive),
 }
 
 # Columns that look like a state or a sign-off and were reviewed to stay as they are, with the reason.
@@ -217,6 +226,9 @@ KEPT: dict[str, dict[str, str]] = {
     "signal_pull": {"status": _HIST},
     "report_receipt": {"published_by": "cleared by its rule", "withdrawn_by": "cleared by its rule"},
     "crm_sync_record": {"erased": _HIST},
+    "concierge_topic": {"approved_by": "record of an old approval; the topic itself is switched off",
+                        "approved_at": "record of an old approval; the topic itself is switched off"},
+    "concierge_handover": {"state": "a request for a person to reply by hand; nothing is sent"},
 }
 # Tables reviewed that have no authorising column of their own, with why.
 NO_STATE = {
