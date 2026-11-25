@@ -33,7 +33,7 @@ EXPORTED: tuple[str, ...] = (
     "spend_proposal", "spend_snapshot", "tracking_code", "trust_audit_sentence", "trust_canary", "trust_item",
     "trust_task", "variant_claim", "variant_media", "voice_rule",
     "claim_pack_import", "gbp_inbox_item", "gbp_reply_draft", "gbp_profile_proposal", "gbp_decision", "page_brief",
-    "signal_pull",
+    "signal_pull", "ad_consent", "ad_spend_import", "ad_change",
 )
 
 ARCHIVE_ONLY: dict[str, str] = {
@@ -52,6 +52,8 @@ EXCLUDED: dict[str, str] = {
     "job": "the work queue; an imported job could run or send, so a restore starts with an empty queue",
     "event_delivery": "delivery state of outbox events; replaying it would fire hooks twice",
     "publication_send": "exactly-once send ledger; an imported row must never trigger or block a send",
+    "ad_outcome_upload": "exactly-once ledger of uploads to ad platforms; an imported row must never block or stand in "
+                         "for an upload",
     "cost_day_total": "derived by trigger from cost_ledger, rebuilt on import",
     "engine_claim": "legacy single-brand engine snapshot (WP-01 port), superseded by the contract tables",
     "engine_draft": "legacy single-brand engine snapshot, superseded by the contract tables",

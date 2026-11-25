@@ -22,6 +22,8 @@ Decision table (table: columns -> decision):
   plan_slot           filled, benched (a variant is queued) -> open, variant cleared; published, missed, killed stay
   campaign, ad        active -> paused; created_paused, paused, archived stay
   spend_proposal      proposed, signed -> expired (a signed proposal could be applied); the rest are history
+  ad_consent          withdrawn on import (a person asks again before any upload for the new client)
+  ad_change           status open -> cancelled (an open checklist never carries over); the rest are history
   decision_proposal   state signed -> row not restored (a signed change could be applied); proposed, declined stay
   rule_proposal       accepted, promoted (live rules) -> proposed (a person accepts again); rejected, expired stay
   gbp_decision        whole table archive only (an old approval of a post)
@@ -144,6 +146,17 @@ def _spend(r: Row, target: str, now: datetime) -> Row:
     return r
 
 
+def _ad_consent(r: Row, target: str, now: datetime) -> Row:
+    r["withdrawn_at"] = r.get("withdrawn_at") or now.isoformat()
+    return r
+
+
+def _ad_change(r: Row, target: str, now: datetime) -> Row:
+    if r["status"] == "open":
+        r["status"] = "cancelled"
+    return r
+
+
 def _decision(r: Row, target: str, now: datetime) -> Row | None:
     return None if r["state"] == "signed" else r
 
@@ -180,6 +193,8 @@ RULES: dict[str, tuple[tuple[str, ...], Rule]] = {
     "campaign": (("state",), _paused),
     "ad": (("state",), _paused),
     "spend_proposal": (("state",), _spend),
+    "ad_consent": (("withdrawn_at",), _ad_consent),
+    "ad_change": (("status",), _ad_change),
     "decision_proposal": (("state", "signed_by", "signed_at"), _decision),
     "rule_proposal": (("state",), _rule_proposal),
     "tracked_link": (("slug",), _link),
@@ -220,6 +235,7 @@ KEPT: dict[str, dict[str, str]] = {
 }
 # Tables reviewed that have no authorising column of their own, with why.
 NO_STATE = {
+    "ad_spend_import": "history of accepted spend files; nothing is spent from it",
     "newsletter_issue": "points at a variant, which is demoted; no state column",
     "founder_post": "points at a variant, which is demoted; no state column",
     "nurture_step_draft": "points at a message, which is demoted; no state column",
