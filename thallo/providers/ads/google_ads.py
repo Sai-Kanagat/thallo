@@ -77,7 +77,8 @@ class GoogleAds(AdsProvider):
         name = str(b.get("resourceName") or "")
         prefix = f"customers/{self.settings.account_id}/campaignBudgets/"
         if cur != self.settings.currency or b.get("explicitlyShared") is not False \
-                or str(b.get("referenceCount")) != "1" or not name.startswith(prefix) or not name[len(prefix):].isdigit():
+                or str(b.get("referenceCount")) != "1" or not name.startswith(prefix) \
+                or not name[len(prefix):].isdigit():
             raise AdsFailed("the campaign's budget is shared or not in the signed currency; change it by hand")
         body = self._call("POST", f"{self.root}/campaignBudgets:mutate", {"operations": [
             {"update": {"resourceName": name, "amountMicros": str(int(r.to_daily * 1_000_000))},
@@ -109,7 +110,8 @@ class GoogleAds(AdsProvider):
                 raise AdsFailed("a conversion action id is missing in settings; nothing was sent")
             ids = [{k: e[f]} for k, f in (("hashedEmail", "email_sha256"), ("hashedPhoneNumber", "phone_sha256"))
                    if e.get(f)]
-            row: dict[str, Any] = {"conversionAction": f"customers/{self.settings.account_id}/conversionActions/{action}",
+            root = f"customers/{self.settings.account_id}"
+            row: dict[str, Any] = {"conversionAction": f"{root}/conversionActions/{action}",
                                    "conversionDateTime": e["at"][:19].replace("T", " ") + "+00:00",
                                    "orderId": e["event_id"], "userIdentifiers": ids}
             if e.get("value") is not None:

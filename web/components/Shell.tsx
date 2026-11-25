@@ -16,6 +16,7 @@ const NAV = [
   { href: "/voice", label: "Voice" },
   { href: "/leads", label: "Leads" },
   { href: "/engage", label: "Inbox" },
+  { href: "/money", label: "Money" },
   { href: "/trust", label: "Trust" },
   { href: "/pipeline", label: "Pipeline" },
   { href: "/connections", label: "Connections" },

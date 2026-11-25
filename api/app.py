@@ -22,6 +22,7 @@ from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
 from api import (  # one router per line: parallel packages append without conflicts
+    ads,
     auth,
     connections,
     console,
@@ -92,6 +93,7 @@ def create_app(svc: Services) -> FastAPI:
         trust.router,
         reports.router,
         engage.router,
+        ads.router,
         tokens.router,
         console.router,
         mcp.router,

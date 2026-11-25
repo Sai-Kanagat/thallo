@@ -44,7 +44,8 @@ def step_problem(to_daily: Decimal, history: Sequence[tuple[datetime, Decimal]],
     if base is None or to_daily <= base:
         return None
     if to_daily > base * (1 + WEEKLY_STEP):
-        return f"a campaign's budget moves by at most 20% a week; the most allowed now is {base * (1 + WEEKLY_STEP):.2f}"
+        most = base * (1 + WEEKLY_STEP)
+        return f"a campaign's budget moves by at most 20% a week; the most allowed now is {most:.2f}"
     return None
 
 

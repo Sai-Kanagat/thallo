@@ -93,7 +93,7 @@ def parse_spend(data: bytes, *, currency: str, today: date) -> list[SpendRow]:
         reader = csv.reader(io.StringIO(text, newline=""), strict=True)
         header = [h.strip().lower() for h in next(reader, [])]
         if len(set(header)) != len(header) or not set(header) >= REQUIRED or set(header) - REQUIRED - OPTIONAL:
-            raise CsvRefused("the header must be date, campaign_id, currency, spend, and optionally impressions, clicks")
+            raise CsvRefused("the header must be date, campaign_id, currency, spend, and if known impressions, clicks")
         for n, cells in enumerate(reader, start=2):
             if not cells:
                 continue

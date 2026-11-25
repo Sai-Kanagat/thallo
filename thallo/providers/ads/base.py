@@ -66,7 +66,8 @@ class AdsProvider:
     settings_model: ClassVar[type[BaseSettings]] = BaseSettings
     actions: ClassVar[frozenset[c.AdsAction]]
 
-    def __init__(self, ctx: ProviderContext, *, transport: Any = None, environ: Mapping[str, str] | None = None) -> None:
+    def __init__(self, ctx: ProviderContext, *, transport: Any = None,
+                 environ: Mapping[str, str] | None = None) -> None:
         self.ctx, self.clock, self.transport, self.environ = ctx, ctx.clock, transport, environ
 
     @property

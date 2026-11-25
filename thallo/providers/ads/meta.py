@@ -60,7 +60,8 @@ class MetaAds(AdsProvider):
         if (body.get("paging") or {}).get("next"):
             raise AdsFailed("more pages than expected; import the CSV")
         return c.AdsResult(status="pulled", rows=tuple(
-            self.spend_row(r, x.get("date_start"), x.get("spend"), x.get("impressions"), x.get("clicks")) for x in rows))
+            self.spend_row(r, x.get("date_start"), x.get("spend"), x.get("impressions"), x.get("clicks"))
+            for x in rows))
 
     def upload(self, r: c.AdsRequest) -> c.AdsResult:
         if self.settings.dataset_id is None:

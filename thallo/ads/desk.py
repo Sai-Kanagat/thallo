@@ -51,6 +51,7 @@ from thallo.gate.approvals import approver_problem
 from thallo.gate.decision import check_publish
 from thallo.gate.signing import GateSigner
 from thallo.growth.service import active_model
+from thallo.leads.desk import _clean_text
 
 SYSTEM = SystemActor(id="ads-desk")
 PROPOSAL_TTL = timedelta(days=7)
@@ -69,8 +70,7 @@ class AdsError(Exception):
 
 
 def clean(value: str, cap: int) -> str:
-    return re.sub(r"\s+", " ", re.sub(r"[\x00-\x1f\x7f-\x9f​-‏ -‮⁦-⁩]", " ", value)
-                  ).strip()[:cap]
+    return _clean_text(value, cap) or ""
 
 
 @dataclass
@@ -312,7 +312,8 @@ class AdsDesk:
             self.tx.update(SpendProposal, p.id, state=to)
 
     # ------------------------------------------------------------------ applying a signed change
-    def begin_apply(self, proposal_id: str, *, actor: Actor, verifier: SessionVerifier) -> tuple[AdChange, c.AdsRequest]:
+    def begin_apply(self, proposal_id: str, *, actor: Actor,
+                    verifier: SessionVerifier) -> tuple[AdChange, c.AdsRequest]:
         human = self._human(actor, verifier, HumanOnlyAction.SIGN_SPEND)
         self._log(human, "ads.apply_started", "spend_proposal", proposal_id)
         p = self._get(SpendProposal, proposal_id)
@@ -410,7 +411,7 @@ class AdsDesk:
             self._close(x, ChangeStatus.FAILED, human.id, live)
             if p.state is not PS.APPLY_FAILED:
                 self._move(p, PS.APPLY_FAILED)
-            if problem:
+            if problem or live > p.to_daily:
                 self._kill(p, human, "could not be verified when applied")
             if problem or live > p.to_daily:  # more than was signed may be running: pausing is always safe
                 self._new_change(campaign, ChangeKind.PAUSE, "The live budget does not match a valid signature",
@@ -442,6 +443,9 @@ class AdsDesk:
     def _settle_pause(self, campaign: Campaign, x: AdChange, by: str | None) -> None:
         self._paused(campaign)
         self._close(x, ChangeStatus.DONE, by)
+        for p in self.tx.list_all(SpendProposal, campaign_id=campaign.id):
+            if p.state in _LIVE:  # starting again after a pause always takes a new signature
+                self._kill(p, SYSTEM, "the campaign was paused")
 
     def _kill(self, p: SpendProposal, actor: Actor, reason: str) -> None:
         """No signature survives a pause or a failed proof."""
@@ -454,7 +458,8 @@ class AdsDesk:
             self._move(p, PS.EXPIRED)
 
     # ------------------------------------------------------------------ pausing, the one unasked action
-    def begin_pause(self, campaign_id: str, reason: str, *, actor: Actor = SYSTEM) -> tuple[AdChange, c.AdsRequest | None]:
+    def begin_pause(self, campaign_id: str, reason: str, *,
+                    actor: Actor = SYSTEM) -> tuple[AdChange, c.AdsRequest | None]:
         self._log(actor, "ads.pause_started", "campaign", campaign_id, {"reason": reason[:120]})
         campaign = self._get(Campaign, campaign_id)
         for p in self.tx.list_all(SpendProposal, campaign_id=campaign.id):

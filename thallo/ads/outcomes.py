@@ -11,7 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
 
@@ -54,7 +54,8 @@ class Event:
     currency: str | None
 
     def wire(self) -> dict[str, Any]:
-        return {"kind": self.kind.value, "event_id": self.event_id, "at": self.at.isoformat(),
+        return {"kind": self.kind.value, "event_id": self.event_id,
+                "at": self.at.astimezone(UTC).isoformat(timespec="seconds"),
                 "email_sha256": self.email_sha256, "phone_sha256": self.phone_sha256,
                 "value": None if self.value is None else f"{self.value:.2f}", "currency": self.currency}
 
@@ -81,7 +82,8 @@ def standing_consent(desk: AdsDesk, person_id: str) -> AdConsent | None:
     return max(live, key=lambda r: (r.given_at, r.id), default=None)
 
 
-def record_consent(desk: AdsDesk, person_id: str, evidence: str, *, actor: Actor, verifier: SessionVerifier) -> AdConsent:
+def record_consent(desk: AdsDesk, person_id: str, evidence: str, *, actor: Actor,
+                   verifier: SessionVerifier) -> AdConsent:
     human = desk._human(actor, verifier, HumanOnlyAction.CONSENT_CALL)
     desk._log(human, "ads.consent_recorded", "person", person_id)
     desk._get(Person, person_id)
@@ -116,7 +118,9 @@ def events(desk: AdsDesk, platform: Platform) -> list[Event]:
         person = tx.get(Person, lead.person_id)
         if consent is None or person is None:
             continue
-        email, phone = _sha(norm_email(person.email)), _sha(norm_phone(person.phone))
+        email = _sha(norm_email(person.email))
+        # Only Google takes a phone hash in this normal form; the others get an email hash or nothing.
+        phone = _sha(norm_phone(person.phone)) if platform is Platform.GOOGLE_ADS else None
         if not (email or phone):
             continue
 
@@ -138,10 +142,25 @@ def events(desk: AdsDesk, platform: Platform) -> list[Event]:
     return sorted(out, key=lambda e: (e.at, e.event_id))[:MAX_EVENTS]
 
 
+def _people(desk: AdsDesk, platform: Platform) -> list[dict[str, Any]]:
+    """People who came from an ad here, so a person can record or withdraw their yes. No contact details."""
+    ads = {a.id for a in desk.tx.list_all(Ad, platform=platform.value)}
+    touches = {t.id for t in desk.tx.list_all(Touch) if t.ad_id in ads}
+    seen: dict[str, dict[str, Any]] = {}
+    for lead in desk.tx.list_all(Lead):
+        person = desk.tx.get(Person, lead.person_id)
+        if person is not None and {lead.first_touch_id, lead.last_touch_id} & touches:
+            yes = standing_consent(desk, person.id)
+            seen[person.id] = {"person_id": person.id, "name": person.display_name or "No name given",
+                               "consent_id": yes.id if yes else None}
+    return list(seen.values())[:200]
+
+
 def preview(desk: AdsDesk, platform: Platform) -> dict[str, Any]:
     ev = events(desk, platform)
     blob = json.dumps([e.wire() for e in ev], sort_keys=True, separators=(",", ":"))
-    return {"policy_allows": policy_allows(desk), "sha256": hashlib.sha256(blob.encode()).hexdigest(),
+    return {"policy_allows": policy_allows(desk), "people": _people(desk, platform),
+            "sha256": hashlib.sha256(blob.encode()).hexdigest(),
             "counts": {k.value: sum(1 for e in ev if e.kind is k) for k in OutcomeEvent}, "total": len(ev)}
 
 
