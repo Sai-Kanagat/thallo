@@ -119,8 +119,11 @@ def export_client(tx: Any, blobs: Any, dest: Path | str, now: datetime, *, max_b
             rows: list = list(tx.audit.store.entries(tenant_id))
         else:
             rows = tx.list_all(model)
-        body = b"".join(_line(_exported_row(name, r)) for r in rows)
-        budget.take(len(body))
+        lines: list[bytes] = []
+        for r in rows:
+            lines.append(_line(_exported_row(name, r)))
+            budget.take(len(lines[-1]))
+        body = b"".join(lines)
         rel = f"tables/{name}.jsonl"
         (dest / rel).write_bytes(body)
         manifest["tables"][name] = {"file": rel, "rows": len(rows), "sha256": _sha(body)}
@@ -129,18 +132,21 @@ def export_client(tx: Any, blobs: Any, dest: Path | str, now: datetime, *, max_b
             manifest["audit"] = {"entries": len(rows), "head_hash": report.head_hash, "chain_ok": report.ok}
         if name == "media":
             for m in rows:
+                budget.take(m.size_bytes)  # by the recorded size, before the bytes are read
                 try:
                     data = blobs.read(tenant_id, m.storage_uri)
                 except Exception as exc:  # noqa: BLE001
                     raise ExportError(f"media {m.id}: its file cannot be read ({type(exc).__name__})") from None
                 if _sha(data) != m.sha256:
                     raise ExportError(f"media {m.id}: the file does not match its recorded hash")
-                budget.take(len(data))
+                budget.take(max(0, len(data) - m.size_bytes))
                 path = f"media/{m.sha256}.bin"
                 (dest / path).write_bytes(data)
                 manifest["media"].append({"id": m.id, "sha256": m.sha256, "size": len(data), "file": path,
                                           "mime": m.mime})
-    (dest / "manifest.json").write_bytes((json.dumps(manifest, sort_keys=True, indent=1) + "\n").encode("utf-8"))
+    packed = (json.dumps(manifest, sort_keys=True, indent=1) + "\n").encode("utf-8")
+    budget.take(len(packed))
+    (dest / "manifest.json").write_bytes(packed)
     return manifest
 
 

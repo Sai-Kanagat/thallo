@@ -84,6 +84,24 @@ def test_the_size_cap_stops_the_export_while_writing(world, tmp_path):
     assert sum(f.stat().st_size for f in (tmp_path / "big").rglob("*") if f.is_file()) <= 100
 
 
+def test_media_is_charged_before_it_is_read(world, tmp_path):
+    from types import SimpleNamespace
+
+    from thallo.contracts.models import Media
+    reads: list[str] = []
+    blobs = SimpleNamespace(read=lambda t, uri: reads.append(uri) or b"")
+    with tx_of(world, world.a) as tx:
+        media = tx.list_all(Media)
+        assert media
+        huge = [m.model_copy(update={"size_bytes": 10**12}) for m in media]
+        real = tx.list_all
+        fake = SimpleNamespace(tenant_id=tx.tenant_id, get=tx.get, audit=tx.audit,
+                               list_all=lambda model, **w: huge if model is Media else real(model, **w))
+        with pytest.raises(ex.ExportTooLarge):
+            ex.export_client(fake, blobs, tmp_path / "m", world.clock.now(), max_bytes=10**9)
+    assert reads == []
+
+
 def test_live_unsubscribe_tokens_never_leave():
     from thallo.contracts.testing.samples import _id
     from thallo.extensions.newsletter.records import NewsletterSubscriber

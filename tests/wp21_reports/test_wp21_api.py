@@ -91,3 +91,11 @@ def test_no_api_token_may_reach_these_routes(world):
     assert len(mine) >= 9
     for method, tpl in mine:
         assert access.classify(method, tpl) in (access.Access.HUMAN, access.Access.INTERACTIVE)
+
+
+def test_one_export_at_a_time(world):
+    from api import reports
+    founder, csrf = world.login(world.a.founder_email)
+    with reports._exporting:
+        assert founder.post("/api/reports/export", headers={CSRF_HEADER: csrf}).status_code == 409
+    assert founder.post("/api/reports/export", headers={CSRF_HEADER: csrf}).status_code == 200

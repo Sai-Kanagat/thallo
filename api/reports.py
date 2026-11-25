@@ -38,8 +38,7 @@ from thallo.reports.records import ReportReceipt
 
 router = APIRouter(prefix="/api/reports")
 MAX_EXPORT = 200 * 1024 * 1024  # uncompressed
-_exporting: set[str] = set()  # tenants with an export running in this process
-_exporting_lock = threading.Lock()
+_exporting = threading.Lock()  # one export at a time in this process, whoever asks
 
 
 class ShownBody(BaseModel):
@@ -157,15 +156,12 @@ def export(request: Request) -> Response:
     if not ctx.interactive:
         raise ApiError(403, "human_only", "a full export is for a person in a live session")
     svc = services(request)
-    with _exporting_lock:
-        if ctx.tenant_id in _exporting:
-            raise ApiError(409, "export_running", "an export is already running for this client")
-        _exporting.add(ctx.tenant_id)
+    if not _exporting.acquire(blocking=False):
+        raise ApiError(409, "export_running", "an export is already running; try again in a minute")
     try:
         data = _zip(svc, ctx.tenant_id)
     finally:
-        with _exporting_lock:
-            _exporting.discard(ctx.tenant_id)
+        _exporting.release()
     return Response(data, media_type="application/zip",
                     headers={"Content-Disposition": 'attachment; filename="client-export.zip"'})
 
