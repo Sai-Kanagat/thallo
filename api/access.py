@@ -62,6 +62,16 @@ ROUTES: dict[tuple[str, str], tuple[Access, Tool | None]] = {
     ("POST", "/api/engage/{item_id}/handled"): (IA, None),
     ("POST", "/api/engage/{item_id}/dismiss"): (IA, None),
     ("POST", "/api/engage/{item_id}/lead"): (IA, None),
+    # reports: a person in the app only; approving or publishing a figure and the full export need one live
+    ("GET", "/api/reports/scoreboard"): (IA, None),
+    ("GET", "/api/reports/memo"): (IA, None),
+    ("GET", "/api/reports/receipts"): (IA, None),
+    ("GET", "/api/reports/receipts/page"): (IA, None),
+    ("POST", "/api/reports/receipts/draft"): (IA, None),
+    ("POST", "/api/reports/receipts/{receipt_id}/approve"): (H, None),
+    ("POST", "/api/reports/receipts/{receipt_id}/publish"): (H, None),
+    ("POST", "/api/reports/receipts/{receipt_id}/withdraw"): (H, None),
+    ("POST", "/api/reports/export"): (IA, None),
     # sign-in, tokens, console: a person only
     ("GET", "/api/session"): (IA, None),
     ("POST", "/api/auth/request-code"): (IA, None),
