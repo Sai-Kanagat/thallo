@@ -7,9 +7,9 @@ OpenRouter, Together and similar), over plain HTTPS (no SDK is a dependency).
     reply:  id, model, choices=[{message: {role, content}, finish_reason}],
             usage={prompt_tokens, completion_tokens}
 
-`base_url` is required (it includes the version path, e.g. https://api.openai.com/v1) and must be
-https. It is a tenant-writable setting, so it never decides on its own where the key goes: the
-operator lists the origins the key may reach, in the environment,
+A connection names a vendor from presets.py or gives a `base_url` (with the version path, e.g.
+https://api.openai.com/v1; https only). Either is a tenant-writable setting, so it never decides on its own where
+the key goes: the operator lists the origins the key may reach, in the environment,
     THALLO_OPENAI_COMPATIBLE_ORIGINS   comma-separated origins, e.g. https://api.openai.com
 and the provider is unconfigured (no call, a pending task saying why) for a base_url whose
 (scheme, host, port) is not exactly one of them, or when the list is unset.
@@ -24,9 +24,8 @@ from __future__ import annotations
 import os
 import re
 from collections.abc import Mapping
-from typing import Literal
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 
 from thallo.connections.registry import ProviderContext, ProviderRegistry
 from thallo.connections.secret import Secret
@@ -49,19 +48,47 @@ from thallo.providers.text.base import (
     tokens,
     user_text,
 )
+from thallo.providers.text.presets import PRESETS, LimitField
 
 NAME = "openai_compatible"
 ORIGINS_ENV = "THALLO_OPENAI_COMPATIBLE_ORIGINS"
 
 
 class OpenAICompatibleSettings(PricedSettings):
-    base_url: str
-    output_limit_field: Literal["max_tokens", "max_completion_tokens"] = "max_tokens"
+    """Exactly one of `preset` (a vendor in presets.py) and `base_url`."""
+
+    preset: str | None = None
+    base_url: str | None = None
+    output_limit_field: LimitField | None = None  # None: the preset's own, else max_tokens
 
     @field_validator("base_url")
     @classmethod
-    def _https(cls, v: str) -> str:
-        return check_https(v)
+    def _https(cls, v: str | None) -> str | None:
+        return None if v is None else check_https(v)
+
+    @field_validator("preset")
+    @classmethod
+    def _known(cls, v: str | None) -> str | None:
+        if v is not None and v not in PRESETS:
+            raise ValueError("unknown preset")
+        return v
+
+    @model_validator(mode="after")
+    def _one_endpoint(self) -> OpenAICompatibleSettings:
+        if (self.preset is None) == (self.base_url is None):
+            raise ValueError("set exactly one of preset and base_url")
+        return self
+
+    def endpoint(self) -> str:
+        if self.preset is not None:
+            return PRESETS[self.preset].base_url
+        assert self.base_url is not None
+        return self.base_url
+
+    def limit_field(self) -> LimitField:
+        if self.output_limit_field is not None:
+            return self.output_limit_field
+        return PRESETS[self.preset].output_limit_field if self.preset is not None else "max_tokens"
 
 
 def chat_body(model: str | None, request: c.TextRequest, max_field: str) -> dict:
@@ -120,12 +147,12 @@ class OpenAICompatibleText(HttpTextProvider):
 
     def _base(self) -> str:
         assert isinstance(self.settings, OpenAICompatibleSettings)
-        return self.settings.base_url
+        return self.settings.endpoint()
 
     def build_call(self, request: c.TextRequest, auth: Auth | None) -> HttpCall:
         assert isinstance(self.settings, OpenAICompatibleSettings)
         return HttpCall("POST", f"{self._base()}/chat/completions", {},
-                        chat_body(self.model, request, self.settings.output_limit_field), auth, self.settings.timeout_s)
+                        chat_body(self.model, request, self.settings.limit_field()), auth, self.settings.timeout_s)
 
     def parse(self, reply: HttpReply) -> Parsed:
         return parse_chat(reply, NAME)
