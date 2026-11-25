@@ -56,7 +56,9 @@ def test_round_trip_isolation_and_guards(database, urls, clock):
         tx.execute("DELETE FROM concierge_handover")
     with database.tenant(a.id) as tx:  # more overdue rows than the store reads at once are still erased
         tx.execute("INSERT INTO concierge_handover (id, created_at, tenant_id, reason, language, contact, "
-                   "consent_version, consent_at) SELECT gen_random_uuid(), now(), %s, 'price', 'en', 'a@b.it', 'v', %s "
+                   "consent_version, consent_at) SELECT "
+                   "overlay(gen_random_uuid()::text placing '7' from 15)::uuid, "
+                   "now(), %s, 'price', 'en', 'a@b.it', 'v', %s "
                    "FROM generate_series(1, 10050)", (a.id, clock.now()))
         con = Concierge(tx, a.id, clock, limiter)
         assert len(con.open_handovers(**who)) == 100
