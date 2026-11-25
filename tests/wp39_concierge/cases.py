@@ -6,6 +6,7 @@ from thallo.contracts.enums import AutonomyLevel, ClaimKind, Language, SourceKin
 from thallo.contracts.ids import new_id
 from thallo.contracts.models import AutonomyState, Claim, Source
 from thallo.contracts.states import ClaimState
+from thallo.extensions.concierge.service import TASK_TYPE
 
 URL = "https://cal.com/bakery/visit"
 WORDING = {"en": "We open at 8 every morning.", "it": "Apriamo alle 8 ogni mattina.",
@@ -17,7 +18,7 @@ def seed(tx, clock, tenant_id, user_id, n=81, level=AutonomyLevel.L3_EXPRESS_LIS
     now = clock.now()
     src = tx.insert(Source(id=new_id(clock), created_at=now, tenant_id=tenant_id, kind=SourceKind.TYPED,
                            language=Language.EN, title="Hours", transcript="open at 8", captured_at=now))
-    tx.insert(AutonomyState(id=new_id(clock), created_at=now, tenant_id=tenant_id, task_type="price_card",
+    tx.insert(AutonomyState(id=new_id(clock), created_at=now, tenant_id=tenant_id, task_type=TASK_TYPE,
                             level=level, changed_at=now))
     return [claim(tx, clock, tenant_id, user_id, src.id, f"C-{i:04d}") for i in range(1, n + 1)]
 

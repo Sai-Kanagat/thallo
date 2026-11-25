@@ -54,5 +54,23 @@ def test_round_trip_isolation_and_guards(database, urls, clock):
         tx.execute("UPDATE concierge_handover SET contact = 'x@y.it'")
     with pytest.raises(psycopg.errors.InsufficientPrivilege), database.tenant(a.id) as tx:
         tx.execute("DELETE FROM concierge_handover")
+    with database.tenant(a.id) as tx:  # more overdue rows than the store reads at once are still erased
+        tx.execute("INSERT INTO concierge_handover (id, created_at, tenant_id, reason, language, contact, "
+                   "consent_version, consent_at) SELECT gen_random_uuid(), now(), %s, 'price', 'en', 'a@b.it', 'v', %s "
+                   "FROM generate_series(1, 10050)", (a.id, clock.now()))
+        con = Concierge(tx, a.id, clock, limiter)
+        assert len(con.open_handovers(**who)) == 100
+        page = con.open_handovers(limit=2, **who)
+        assert con.open_handovers(limit=2, after=page[-1].id, **who)[0].id > page[-1].id
+        clock.advance(days=30)
+        assert con.erase_due() == 10050 and con.open_handovers(**who) == []
+    try:
+        with psycopg.connect(urls["admin"]) as conn:
+            conn.execute("UPDATE system_setting SET system_paused = true")
+        with database.tenant(a.id) as tx, pytest.raises(ConciergeError, match="paused"):
+            Concierge(tx, a.id, clock, limiter).reply("book", visitor_key="v", language=Language.EN)
+    finally:
+        with psycopg.connect(urls["admin"]) as conn:
+            conn.execute("UPDATE system_setting SET system_paused = false")
     with psycopg.connect(urls["admin"]) as conn:
         assert audit_rls(conn) == []

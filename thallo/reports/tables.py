@@ -33,7 +33,7 @@ EXPORTED: tuple[str, ...] = (
     "spend_proposal", "spend_snapshot", "tracking_code", "trust_audit_sentence", "trust_canary", "trust_item",
     "trust_task", "variant_claim", "variant_media", "voice_rule",
     "claim_pack_import", "gbp_inbox_item", "gbp_reply_draft", "gbp_profile_proposal", "gbp_decision", "page_brief",
-    "signal_pull", "concierge_setting", "concierge_topic", "concierge_handover",
+    "signal_pull", "concierge_setting", "concierge_topic",
 )
 
 ARCHIVE_ONLY: dict[str, str] = {
@@ -43,6 +43,8 @@ ARCHIVE_ONLY: dict[str, str] = {
 }
 
 EXCLUDED: dict[str, str] = {
+    "concierge_handover": "a visitor's contact and message, kept only to reply once and then erased; a copy would "
+                          "outlive that consent",
     "vault_secret": "encrypted secrets stay in the vault; never exported",
     "api_token": "bearer token hashes are credentials; never exported",
     "connection": "provider settings and secret references; the new client reconnects its own accounts",

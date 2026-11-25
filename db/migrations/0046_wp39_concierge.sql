@@ -52,6 +52,7 @@ CREATE TABLE concierge_handover (
   CHECK (state = 'open' OR untrusted_message IS NULL),
   CHECK ((state = 'closed') = (closed_by IS NOT NULL AND closed_at IS NOT NULL))
 );
+CREATE INDEX concierge_handover_open ON concierge_handover (tenant_id, consent_at, id) WHERE state = 'open';
 SELECT app_enable_tenant_rls('concierge_handover');
 
 REVOKE DELETE, TRUNCATE ON concierge_setting, concierge_topic, concierge_handover FROM cortex_app;

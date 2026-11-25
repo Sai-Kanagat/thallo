@@ -228,7 +228,6 @@ KEPT: dict[str, dict[str, str]] = {
     "crm_sync_record": {"erased": _HIST},
     "concierge_topic": {"approved_by": "record of an old approval; the topic itself is switched off",
                         "approved_at": "record of an old approval; the topic itself is switched off"},
-    "concierge_handover": {"state": "a request for a person to reply by hand; nothing is sent"},
 }
 # Tables reviewed that have no authorising column of their own, with why.
 NO_STATE = {

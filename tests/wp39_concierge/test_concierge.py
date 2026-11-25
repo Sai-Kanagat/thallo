@@ -9,7 +9,7 @@ import pytest
 from tests.wp39_concierge.cases import PHRASES, URL, WORDING, claim, seed
 from thallo.contracts.actors import AgentActor, HumanActor, HumanOnlyViolation
 from thallo.contracts.enums import AutonomyLevel, ClaimKind, Language, SourceKind, UserRole
-from thallo.contracts.models import AppUser, AutonomyState, Claim, Source
+from thallo.contracts.models import AppUser, AutonomyState, Claim, Source, Tenant
 from thallo.contracts.states import ClaimState
 from thallo.extensions.concierge import (
     Concierge,
@@ -20,8 +20,10 @@ from thallo.extensions.concierge import (
     RateLimiter,
     Reason,
     Reply,
+    service,
     wording,
 )
+from thallo.reports import tables
 from thallo.reports.authority import neutralise
 
 EN, IT, TA = Language.EN, Language.IT, Language.TA
@@ -31,7 +33,7 @@ EN, IT, TA = Language.EN, Language.IT, Language.TA
 def w(mem, verifier):
     with mem.backend.tenant(mem.tenant.id) as tx:
         claims = seed(tx, mem.clock, mem.tenant.id, mem.founder.id)
-        con = Concierge(tx, mem.tenant.id, mem.clock, RateLimiter(mem.clock, per_visitor=100, per_client=1000))
+        con = Concierge(tx, mem.tenant.id, mem.clock, RateLimiter(mem.clock, per_visitor=100, per_client=1000, handovers_per_visitor=100))
         con.who = {"actor": HumanActor(id=mem.founder.id, tenant_id=mem.tenant.id, session_id="live"),
                    "verifier": verifier}
         con.claims = claims
@@ -208,6 +210,52 @@ def test_a_reply_without_disclosure_or_claims_cannot_exist():
         Reply(Kind.ANSWER, EN, wording.DISCLOSURE[EN])
     assert all(set(d) == set(Language) for d in (wording.DISCLOSURE, wording.BOOK, wording.HANDOVER, wording.SLOW,
                                                 wording.SAVED, wording.CONSENT))
+
+
+def test_paused_client_or_system_refuses_everything(w, mem):
+    def refused():  # noqa: ANN202
+        for call in (lambda: ask(w, "book"), lambda: w.enable(booking_url=URL, **w.who), lambda: hand(w)):
+            with pytest.raises(ConciergeError, match="paused"):
+                call()
+
+    for value in (True, None):  # missing is not an explicit no
+        w.tx.tables.paused = value
+        refused()
+    w.tx.tables.paused = False
+    w.tx.update(Tenant, mem.tenant.id, paused=True)
+    refused()
+    w.tx.update(Tenant, mem.tenant.id, paused=False)
+    assert ask(w, "book").kind is Kind.BOOKING
+
+
+def hand(w):  # noqa: ANN001, ANN201
+    return w.request_handover(contact="a@b.it", untrusted_message="", reason=Reason.PRICE, language=EN, consent=True,
+                              consent_version=wording.CONSENT_VERSION, visitor_key="v")
+
+
+def test_only_the_concierges_own_trust_record_counts(w):
+    a = w.tx.list_all(AutonomyState)[0]
+    w.tx.update(AutonomyState, a.id, task_type="price_card")
+    for call in (lambda: ask(w, "book"), lambda: w.enable(booking_url=URL, **w.who)):
+        with pytest.raises(ConciergeError):
+            call()
+
+
+def test_handover_cap_pages_and_own_rate_limit(w, mem, monkeypatch):
+    monkeypatch.setattr(service, "MAX_OPEN", 3)
+    for _ in range(3):
+        hand(w)
+    with pytest.raises(ConciergeError, match="too many"):
+        hand(w)
+    page = w.open_handovers(limit=2, **w.who)
+    assert len(page) == 2 and len(w.open_handovers(after=page[-1].id, **w.who)) == 1
+    mem.clock.advance(days=31)  # overdue rows are erased first, so they never block a new one
+    w.limiter = RateLimiter(mem.clock, handovers_per_visitor=1)
+    assert hand(w).kind is Kind.RECEIVED and hand(w).kind is Kind.LIMITED
+
+
+def test_handovers_are_never_exported():
+    assert "concierge_handover" in tables.EXCLUDED and "concierge_handover" not in tables.EXPORTED
 
 
 def test_import_switches_everything_off(mem):
