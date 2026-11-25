@@ -31,7 +31,8 @@ from thallo.contracts.clock import Clock
 from thallo.contracts.enums import ClaimKind, Language
 from thallo.contracts.events import Event
 from thallo.contracts.models import Claim, Source
-from thallo.truth.claims import ClaimError, new_candidate, next_code
+from thallo.contracts.states import ClaimState
+from thallo.truth.claims import ClaimError, new_candidate, next_code, reject_claim
 from thallo.truth.units import CURRENCY_SYMBOLS, ISO_4217, PERCENT, SYMBOL_UNITS, UNITS
 
 ACTOR = SystemActor(id="capture")
@@ -196,16 +197,40 @@ def find_numbers(text: str, language: Language | None) -> list[Found]:
 class Rows(Protocol):
     def list_all(self, model: type, **where: Any) -> list: ...
     def insert(self, row: Any) -> Any: ...
+    def update(self, model: type, row_id: str, **fields: Any) -> bool: ...
+
+
+def _still_said(claim: Claim, transcript: str) -> bool:
+    """True unless the claim carries a span and the transcript no longer reads that way there."""
+    span = claim.source_span or {}
+    if not {"start", "end", "text"} <= span.keys():
+        return True
+    return transcript[span["start"]:span["end"]] == span["text"]
+
+
+def retire_stale(tx: Rows, source: Source, *, clock: Clock) -> list[Claim]:
+    """Reject the unverified candidates a corrected transcript no longer contains. A person verified
+    or rejected the rest; those stay as they are."""
+    gone: list[Claim] = []
+    for claim in tx.list_all(Claim):
+        if (claim.source_id == source.id and claim.state is ClaimState.CANDIDATE
+                and not _still_said(claim, source.transcript or "")):
+            rejected, _event = reject_claim(claim, ACTOR, clock=clock)
+            tx.update(Claim, claim.id, state=rejected.state)
+            gone.append(rejected)
+    return gone
 
 
 def extract_candidates(tx: Rows, source: Source, *, clock: Clock,
                        existing: Sequence[Claim] | None = None) -> tuple[list[Claim], list[Event]]:
-    """Write a claim candidate for every new number in the source's transcript. Idempotent per span."""
+    """Write a claim candidate for every new number in the source's transcript. Idempotent per span:
+    only a claim whose span still reads the same counts as seen, so a corrected number is new."""
     transcript = source.transcript or ""
     if not transcript.strip():
         return [], []
     claims = list(existing) if existing is not None else tx.list_all(Claim)
-    seen = {(c.source_span or {}).get("start") for c in claims if c.source_id == source.id}
+    seen = {(c.source_span or {}).get("start") for c in claims
+            if c.source_id == source.id and _still_said(c, transcript)}
     codes: list[str] = [c.code for c in claims]
     made: list[Claim] = []
     events: list[Event] = []
@@ -232,4 +257,4 @@ def spans(claims: Iterable[Claim], source_id: str) -> list[dict[str, Any]]:
     return [dict(c.source_span or {}) for c in claims if c.source_id == source_id]
 
 
-__all__ = ["ACTOR", "Found", "extract_candidates", "find_numbers", "parse_number"]
+__all__ = ["ACTOR", "Found", "extract_candidates", "find_numbers", "parse_number", "retire_stale"]

@@ -68,6 +68,15 @@ def test_record_transcribe_and_candidates(world):
     assert claims and all(x.state is ClaimState.CANDIDATE for x in claims)
     view = _week(c)["questions"][0]["answers"][0]
     assert view["transcript"].startswith("We sold") and len(view["candidates"]) == 2
+    # a correction in the same place: the wrong number is rejected, the right one is a candidate
+    r = c.post(f"/api/voice/answers/{aid}/transcript", json={"text": "We sold 15 cars at 3.5% this week."},
+               headers={CSRF_HEADER: csrf})
+    assert [x["value"] for x in r.json()["candidates"]] == ["15"]
+    view = _week(c)["questions"][0]["answers"][0]
+    assert sorted(x["value"] for x in view["candidates"]) == ["15", "3.5"]
+    with world.svc.backend.tenant(t) as tx:
+        stale = [x for x in tx.list_all(Claim) if x.source_id == src.id and x.value == "12"]
+    assert [x.state for x in stale] == [ClaimState.REJECTED]
 
 
 def test_manual_floor_asks_a_person_to_type(world):
