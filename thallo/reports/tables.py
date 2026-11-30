@@ -34,7 +34,7 @@ EXPORTED: tuple[str, ...] = (
     "trust_task", "variant_claim", "variant_media", "voice_rule",
     "claim_pack_import", "gbp_inbox_item", "gbp_reply_draft", "gbp_profile_proposal", "gbp_decision", "page_brief",
     "signal_pull", "concierge_setting", "concierge_topic", "ad_consent",
-    "ad_spend_import", "ad_change",
+    "ad_spend_import", "ad_change", "panel_round", "panel_head", "panel_score",
 )
 
 ARCHIVE_ONLY: dict[str, str] = {

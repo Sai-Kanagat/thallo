@@ -252,6 +252,9 @@ NO_STATE = {
     "nurture_step_draft": "points at a message, which is demoted; no state column",
     "crm_sync_record": "history of a sync; a new sync needs a new run",
     "voice_rule": "shapes drafting only; nothing is sent from it",
+    "panel_round": "a sealed ranking and its baseline; history, never an approval or a send",
+    "panel_head": "the chain head, written by a database trigger; nothing is sent from it",
+    "panel_score": "history of how a ranking did; the panel's vote is worked out from it, never stored",
     "claim_pack_import": "keeps pack_expires_at, so the pack expiry guard still applies to the copied claims",
 }
 
