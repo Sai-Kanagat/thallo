@@ -24,6 +24,7 @@ from starlette.concurrency import run_in_threadpool
 from api import (  # one router per line: parallel packages append without conflicts
     ads,
     auth,
+    billing,
     connections,
     console,
     engage,
@@ -94,6 +95,7 @@ def create_app(svc: Services) -> FastAPI:
         reports.router,
         engage.router,
         ads.router,
+        billing.router,
         tokens.router,
         console.router,
         mcp.router,

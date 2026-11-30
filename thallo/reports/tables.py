@@ -35,12 +35,18 @@ EXPORTED: tuple[str, ...] = (
     "claim_pack_import", "gbp_inbox_item", "gbp_reply_draft", "gbp_profile_proposal", "gbp_decision", "page_brief",
     "signal_pull", "concierge_setting", "concierge_topic", "ad_consent",
     "ad_spend_import", "ad_change",
+    "billing_rate", "billing_statement", "billing_line",
 )
 
 ARCHIVE_ONLY: dict[str, str] = {
     "audit_log": "hash-chained to its own tenant id and row ids; exported and verified, never inserted elsewhere",
     "gbp_decision": "a past approval of a Business Profile post; exported as history, never restored, so it cannot "
                     "authorise a post for the restored client",
+    "billing_rate": "a rate the old client agreed; exported as history, never restored, so it cannot price the "
+                    "restored client",
+    "billing_statement": "an issued bill of the old client; exported as history, never restored, so it cannot be "
+                         "issued again or owed by the restored client",
+    "billing_line": "links to approvals, publications and bookings that are voided or not restored; archive only",
 }
 
 EXCLUDED: dict[str, str] = {

@@ -27,6 +27,7 @@ Decision table (table: columns -> decision):
   decision_proposal   state signed -> row not restored (a signed change could be applied); proposed, declined stay
   rule_proposal       accepted, promoted (live rules) -> proposed (a person accepts again); rejected, expired stay
   gbp_decision        whole table archive only (an old approval of a post)
+  billing_rate, billing_statement, billing_line   whole tables archive only (a price, a bill, its lines)
   crm_sync_record     history of what was synced; stays (a sync needs a new run)
   tracked_link        new slug (slugs are public and global), no WhatsApp code
   concierge_setting   enabled -> off, sign-off cleared (a person switches it on again)
@@ -252,6 +253,9 @@ NO_STATE = {
     "nurture_step_draft": "points at a message, which is demoted; no state column",
     "crm_sync_record": "history of a sync; a new sync needs a new run",
     "voice_rule": "shapes drafting only; nothing is sent from it",
+    "billing_rate": "whole table archive only (tables.ARCHIVE_ONLY): a price the old client agreed is not restored",
+    "billing_statement": "whole table archive only: an issued bill is history and is never restored",
+    "billing_line": "whole table archive only: its linked records are voided or not restored on import",
     "claim_pack_import": "keeps pack_expires_at, so the pack expiry guard still applies to the copied claims",
 }
 
