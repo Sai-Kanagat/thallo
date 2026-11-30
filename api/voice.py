@@ -32,6 +32,7 @@ from thallo.capture.records import CaptureAnswer, CaptureQuestion, ShotRequest
 from thallo.connections.registry import ConnectionRegistry
 from thallo.contracts.enums import Capability, Language, UserRole
 from thallo.contracts.models import Claim, Source
+from thallo.contracts.states import ClaimState
 
 router = APIRouter(prefix="/api/voice")
 CAPTURERS = frozenset(UserRole)  # anyone in the business can answer or send a shot
@@ -91,7 +92,8 @@ def _answer_view(a: CaptureAnswer, sources: dict[str, Source], claims: list[Clai
     return {"id": a.id, "question_id": a.question_id, "mode": a.mode.value, "state": a.transcript_state.value,
             "provider": a.provider, "detail": a.detail, "created_at": a.created_at.isoformat(),
             "transcript": s.transcript if s else None, "language": s.language.value if s and s.language else None,
-            "candidates": [_claim_view(c) for c in claims if c.source_id == a.source_id]}
+            "candidates": [_claim_view(c) for c in claims
+                           if c.source_id == a.source_id and c.state is not ClaimState.REJECTED]}
 
 
 @router.get("")

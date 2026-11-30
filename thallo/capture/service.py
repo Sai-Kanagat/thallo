@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Any, Protocol
 
-from thallo.capture.candidates import extract_candidates
+from thallo.capture.candidates import extract_candidates, retire_stale
 from thallo.capture.questions import monday, questions_for, shots_for
 from thallo.capture.records import (
     AnswerMode,
@@ -343,7 +343,8 @@ def transcribe(tx: Rows, runner: Runner, *, tenant_id: str, answer_id: str, cloc
 
 
 def type_transcript(tx: Rows, *, answer_id: str, text: str, clock: Clock) -> tuple[CaptureAnswer, list[Claim]]:
-    """A person types (or corrects) what a recording says. Corrections add candidates for new spans."""
+    """A person types (or corrects) what a recording says. A correction rejects the unverified
+    candidates it no longer contains and adds candidates for what is new."""
     answer = _get(tx, CaptureAnswer, answer_id)
     text = _clean_text(text) if answer.mode is not AnswerMode.INTERVIEW else _clean_long(text)
     source = tx.get(Source, answer.source_id)
@@ -351,7 +352,9 @@ def type_transcript(tx: Rows, *, answer_id: str, text: str, clock: Clock) -> tup
     tx.update(CaptureAnswer, answer.id, transcript_state=TranscriptState.DONE,
               provider=answer.provider if answer.transcript_state is TranscriptState.DONE else "typed",
               detail=None, updated_at=clock.now())
-    claims = _candidates(tx, answer, source.model_copy(update={"transcript": text}), clock)
+    source = source.model_copy(update={"transcript": text})
+    retire_stale(tx, source, clock=clock)
+    claims = _candidates(tx, answer, source, clock)
     return tx.get(CaptureAnswer, answer.id), claims
 
 
