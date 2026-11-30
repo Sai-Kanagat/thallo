@@ -252,6 +252,8 @@ NO_STATE = {
     "nurture_step_draft": "points at a message, which is demoted; no state column",
     "crm_sync_record": "history of a sync; a new sync needs a new run",
     "voice_rule": "shapes drafting only; nothing is sent from it",
+    "holdout_experiment": "history of which units withheld ads; it pauses nothing and a person acts on the ads desk",
+    "holdout_observation": "numbers recorded for a past experiment; nothing is sent or spent from them",
     "claim_pack_import": "keeps pack_expires_at, so the pack expiry guard still applies to the copied claims",
 }
 
