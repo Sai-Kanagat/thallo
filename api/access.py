@@ -90,6 +90,11 @@ ROUTES: dict[tuple[str, str], tuple[Access, Tool | None]] = {
     ("POST", "/api/ads/outcomes/{platform}"): (H, None),
     ("POST", "/api/ads/consents"): (H, None),
     ("POST", "/api/ads/consents/{consent_id}/withdraw"): (H, None),
+    # outcome pricing ledger: money owed, so a person in the app only; a rate or an issue is human-only
+    ("GET", "/api/billing/statements"): (IA, None),
+    ("GET", "/api/billing/preview"): (IA, None),
+    ("POST", "/api/billing/rates"): (H, None),
+    ("POST", "/api/billing/statements"): (H, None),
     # sign-in, tokens, console: a person only
     ("GET", "/api/session"): (IA, None),
     ("POST", "/api/auth/request-code"): (IA, None),
