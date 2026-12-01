@@ -37,6 +37,7 @@ EXPORTED: tuple[str, ...] = (
     "ad_spend_import", "ad_change", "holdout_experiment", "holdout_observation",
     "billing_rate", "billing_statement", "billing_line",
     "panel_round", "panel_head", "panel_score",
+    "counterfactual_run", "counterfactual_evidence",
 )
 
 ARCHIVE_ONLY: dict[str, str] = {
@@ -53,6 +54,8 @@ ARCHIVE_ONLY: dict[str, str] = {
 EXCLUDED: dict[str, str] = {
     "concierge_handover": "a visitor's contact and message, kept only to reply once and then erased; a copy would "
                           "outlive that consent",
+    "counterfactual_link": "a private link's hash is a bearer credential; never exported, so a restored client "
+                           "starts with no live link",
     "vault_secret": "encrypted secrets stay in the vault; never exported",
     "api_token": "bearer token hashes are credentials; never exported",
     "connection": "provider settings and secret references; the new client reconnects its own accounts",
