@@ -485,3 +485,45 @@ def test_the_label_is_enforced_by_the_row(mem):
 def test_nothing_is_published_or_sent(mem):
     simulate(mem, good_pages())
     run_in(mem, lambda tx, s: None if not tx.list_all(Publication) else pytest.fail("a publication was written"))
+
+
+# ---------------------------------------------------------------- a billed call over the cap
+
+def test_research_billed_over_the_cap_writes_its_cost_row_and_nothing_else(mem):
+    from thallo.connections.registry import CostOverCapAfterRun
+
+    class Over(MockRegistry):
+        def run(self, tenant_id, request):
+            raise CostOverCapAfterRun("over", super().run(tenant_id, request))
+
+    reg = Over(mem, mode=ConnectionMode.HOSTED, cost="4.20")
+    out = run_in(mem, lambda tx, s: s.simulate(url=SUBJECT, cut_off=CUT_OFF,
+                                               researcher=RegistryResearcher(reg, mem.tenant.id, mem.clock)))
+    assert isinstance(out, Refused) and out.code == "cost_cap"
+
+    def check(tx, s):
+        (cost,) = tx.list_all(CostEntry)
+        assert cost.cost_eur == Decimal("4.20") and cost.capability.value == "research"
+        assert tx.list_all(CounterfactualRun) == [] and tx.list_all(CounterfactualEvidence) == []
+    run_in(mem, check)
+
+
+def test_hooks_billed_over_the_cap_write_their_cost_row_and_no_run(mem):
+    from thallo.connections.registry import CostOverCapAfterRun
+
+    class Reg:
+        def run(self, tenant_id, request):
+            out = c.TextResult(text="", data={"hooks": {}}, input_tokens=900, output_tokens=300)
+            prov = c.Provenance(made_by="provider", provider="fake", mode=ConnectionMode.HOSTED, model="m1",
+                                made_at=mem.clock.now())
+            raise CostOverCapAfterRun("over", SimpleNamespace(provider="fake", mode=ConnectionMode.HOSTED,
+                                      result=c.RunResult(output=out, provenance=prov, cost_eur=Decimal("5"))))
+
+    out = refusal(mem, good_pages(), drafter=TextDrafter(Reg(), mem.tenant.id, mem.clock, "r1"))
+    assert isinstance(out, Refused)
+
+    def check(tx, s):
+        (cost,) = tx.list_all(CostEntry)
+        assert cost.cost_eur == Decimal("5") and cost.units == Decimal(1200) and cost.capability.value == "text"
+        assert tx.list_all(CounterfactualRun) == []
+    run_in(mem, check)

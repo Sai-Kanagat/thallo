@@ -131,7 +131,10 @@ class Counterfactuals:
         try:
             found = researcher(Ask(norm, host, cut_off))
         except ResearchError as exc:
-            raise CounterfactualError(exc.code, str(exc)) from None
+            if exc.cost is None:
+                raise CounterfactualError(exc.code, str(exc)) from None
+            self.tx.insert(exc.cost)  # billed before the refusal: keep its row, write nothing else
+            return Refused(exc.code, str(exc))
         except CounterfactualError:
             raise
         except Exception as exc:  # noqa: BLE001 - research that fails writes nothing

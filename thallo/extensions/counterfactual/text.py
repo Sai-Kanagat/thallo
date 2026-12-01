@@ -7,7 +7,7 @@ from __future__ import annotations
 import json
 from decimal import Decimal
 
-from thallo.connections.registry import ConnectionRegistry
+from thallo.connections.registry import ConnectionRegistry, CostOverCapAfterRun, Served
 from thallo.contracts import connection as c
 from thallo.contracts.clock import Clock
 from thallo.contracts.enums import Capability, ConnectionMode, TextRole
@@ -43,10 +43,15 @@ class TextDrafter:
                              idempotency_key=f"counterfactual-hooks:{self.run_ref}", cost_cap_eur=COST_CAP_EUR)
 
     def __call__(self, quoted: list[tuple[int, str]]) -> tuple[dict[str, str], CostEntry | None]:
-        served = self.registry.run(self.tenant_id, self.request(quoted))
+        try:
+            served = self.registry.run(self.tenant_id, self.request(quoted))
+        except CostOverCapAfterRun as exc:  # made and billed, then refused: record it exactly once
+            raise HookError(f"hooks cost more than the {COST_CAP_EUR} EUR cap", self._billed(exc.served)) from None
+        except c.CostCapExceeded:
+            raise HookError(f"hooks would cost more than the {COST_CAP_EUR} EUR cap") from None
         out = served.result.output
         if served.result.status != "done" or not isinstance(out, c.TextResult):
-            raise HookError("the text connection did not return hooks")
+            raise HookError("the text connection did not return hooks", self._billed(served))
         cost = None
         if served.mode is not ConnectionMode.MANUAL:
             now = self.clock.now()
@@ -66,6 +71,18 @@ class TextDrafter:
         if not isinstance(hooks, dict) or not all(isinstance(v, str) for v in hooks.values()):
             raise HookError("the reply was not a set of hooks", cost)
         return {str(k): v for k, v in hooks.items()}, cost
+
+    def _billed(self, served: Served) -> CostEntry | None:
+        if served.mode is ConnectionMode.MANUAL:
+            return None
+        out = served.result.output
+        units = out.input_tokens + out.output_tokens if isinstance(out, c.TextResult) else 0
+        now = self.clock.now()
+        return CostEntry(id=new_id(self.clock), created_at=now, tenant_id=self.tenant_id,
+                         capability=Capability.TEXT, provider=served.provider, model=served.result.provenance.model,
+                         units=Decimal(units), cost_eur=served.result.cost_eur,
+                         run_ref=f"counterfactual-hooks:{self.run_ref}", subject_kind="counterfactual",
+                         occurred_at=now)
 
 
 __all__ = ["COST_CAP_EUR", "INSTRUCTIONS", "SCHEMA", "HookError", "TextDrafter"]

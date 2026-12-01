@@ -11,7 +11,7 @@ from datetime import date
 from decimal import Decimal
 from typing import Any
 
-from thallo.connections.registry import ConnectionRegistry
+from thallo.connections.registry import ConnectionRegistry, CostOverCapAfterRun, Served
 from thallo.contracts import connection as c
 from thallo.contracts.clock import Clock
 from thallo.contracts.enums import Capability, ConnectionMode
@@ -22,9 +22,10 @@ COST_CAP_EUR = Decimal("3")  # module 34: EUR 1 to 3 a run
 
 
 class ResearchError(Exception):
-    def __init__(self, code: str, message: str) -> None:
+    def __init__(self, code: str, message: str, cost: CostEntry | None = None) -> None:
         super().__init__(message)
         self.code = code
+        self.cost = cost  # a billed call keeps its ledger row even when it is refused
 
 
 @dataclass(frozen=True)
@@ -62,22 +63,34 @@ class RegistryResearcher:
         req = c.ResearchRequest(tenant_id=self.tenant_id, query=ask.url, published_before=ask.cut_off,
                                 idempotency_key=f"counterfactual:{ask.host}:{ask.cut_off.isoformat()}",
                                 cost_cap_eur=COST_CAP_EUR)
-        served = self.registry.run(self.tenant_id, req)
+        ref = f"counterfactual:{ask.host}:{ask.cut_off.isoformat()}"
+        try:
+            served = self.registry.run(self.tenant_id, req)
+        except CostOverCapAfterRun as exc:  # made and billed, then refused: record it exactly once
+            raise ResearchError("cost_cap", f"research cost more than the {COST_CAP_EUR} EUR cap",
+                                self._cost(exc.served, ref)) from None
+        except c.CostCapExceeded:
+            raise ResearchError("cost_cap", f"research would cost more than the {COST_CAP_EUR} EUR cap") from None
         if served.result.status != "done":
             raise ResearchError("pending_person", "the research connection is manual: paste dated pages instead")
         out = served.result.output
         if not isinstance(out, c.ResearchResult):
-            raise ResearchError("research_failed", "the research connection did not return pages")
-        cost = None
-        if served.mode is not ConnectionMode.MANUAL:
-            now = self.clock.now()
-            cost = CostEntry(id=new_id(self.clock), created_at=now, tenant_id=self.tenant_id,
-                             capability=Capability.RESEARCH, provider=served.provider,
-                             model=served.result.provenance.model, units=Decimal(len(out.items)),
-                             cost_eur=served.result.cost_eur,
-                             run_ref=f"counterfactual:{ask.host}:{ask.cut_off.isoformat()}",
-                             subject_kind="counterfactual", subject_id=None, occurred_at=now)
+            raise ResearchError("research_failed", "the research connection did not return pages",
+                                self._cost(served, ref))
+        cost = self._cost(served, ref)
         return Findings(tuple(out.items), served.mode.value, cost)
+
+    def _cost(self, served: Served, ref: str) -> CostEntry | None:
+        if served.mode is ConnectionMode.MANUAL:
+            return None
+        out = served.result.output
+        now = self.clock.now()
+        return CostEntry(id=new_id(self.clock), created_at=now, tenant_id=self.tenant_id,
+                         capability=Capability.RESEARCH, provider=served.provider,
+                         model=served.result.provenance.model,
+                         units=Decimal(len(out.items)) if isinstance(out, c.ResearchResult) else Decimal(0),
+                         cost_eur=served.result.cost_eur, run_ref=ref, subject_kind="counterfactual",
+                         subject_id=None, occurred_at=now)
 
 
 __all__ = ["COST_CAP_EUR", "Ask", "Findings", "ManualResearcher", "RegistryResearcher", "ResearchError",
