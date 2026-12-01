@@ -258,6 +258,9 @@ NO_STATE = {
     "billing_rate": "whole table archive only (tables.ARCHIVE_ONLY): a price the old client agreed is not restored",
     "billing_statement": "whole table archive only: an issued bill is history and is never restored",
     "billing_line": "whole table archive only: its linked records are voided or not restored on import",
+    "panel_round": "a sealed ranking and its baseline; history, never an approval or a send",
+    "panel_head": "the chain head, written by a database trigger; nothing is sent from it",
+    "panel_score": "history of how a ranking did; the panel's vote is worked out from it, never stored",
     "claim_pack_import": "keeps pack_expires_at, so the pack expiry guard still applies to the copied claims",
 }
 
