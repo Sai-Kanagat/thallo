@@ -1,10 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import { Empty, Failure, Loading } from "@/components/States";
 import { ApiError, post } from "@/lib/api";
+import type { SessionView } from "@/lib/types";
 import { useLoad } from "@/lib/useLoad";
+
+import { type DownloadKind, prepareDownload, saveDownload } from "./downloads";
 
 import "./console.css";
 
@@ -40,7 +44,39 @@ type Tokens = { tokens: Token[]; scopes: string[]; max_days: number };
 
 const QUEUE_WORDS: Record<string, string> = { ok: "Running on time", behind: "Behind", attention: "Needs a look" };
 
-function ClientCard({ c }: { c: Client }) {
+function ClientDownloads({ client }: { client: Client }) {
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+
+  async function download(kind: DownloadKind) {
+    setBusy(true);
+    setMessage(null);
+    try {
+      saveDownload(await prepareDownload(client, kind));
+      setMessage("Download started.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Download failed. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div>
+      <div className="console-downloads">
+        <button type="button" className="button small" disabled={busy} onClick={() => void download("report")}>
+          Download monthly report
+        </button>
+        <button type="button" className="button small" disabled={busy} onClick={() => void download("handover")}>
+          Download handover
+        </button>
+      </div>
+      <p className="fine" role="status">{busy ? "Preparing download…" : message}</p>
+    </div>
+  );
+}
+
+function ClientCard({ c, canDownload }: { c: Client; canDownload: boolean }) {
   const cost = c.cost;
   return (
     <li className="console-client">
@@ -86,6 +122,7 @@ function ClientCard({ c }: { c: Client }) {
           ))}
         </ul>
       ) : null}
+      {canDownload ? <ClientDownloads client={c} /> : null}
     </li>
   );
 }
@@ -158,6 +195,8 @@ function TokenSection() {
 
 export default function ConsolePage() {
   const [load, reload] = useLoad<Overview>("/api/console");
+  const [session] = useLoad<SessionView>("/api/session");
+  const membership = session.state === "ready" && session.data.authenticated ? session.data.tenant : null;
   let clients;
   if (load.state === "loading") clients = <Loading what="your clients" />;
   else if (load.state === "error") {
@@ -165,12 +204,22 @@ export default function ConsolePage() {
       ? <Empty title="No operator on this sign-in">The console shows the clients of an operator you run.</Empty>
       : <Failure error={load.error} onRetry={reload} />;
   } else if (load.data.tenants.length === 0) clients = <Empty title="No clients yet">Clients appear here once added.</Empty>;
-  else clients = <ul className="console-clients">{load.data.tenants.map((c) => <ClientCard key={c.tenant_id} c={c} />)}</ul>;
+  else clients = (
+    <ul className="console-clients">
+      {load.data.tenants.map((c) => (
+        <ClientCard key={c.tenant_id} c={c} canDownload={membership?.tenant_id === c.tenant_id &&
+          (membership.role === "founder" || membership.role === "operator")} />
+      ))}
+    </ul>
+  );
   return (
     <section>
       <h1 className="page-title">All your clients</h1>
       <p className="quiet-text">Queue, cost, breakers, prompts, evals and expiring logins, one row per client.</p>
       {clients}
+      {load.state === "ready" && load.data.tenants.length > 0 ? (
+        <p className="fine">For another client’s files, <Link href="/login?switch=1">switch business</Link> and return to the console.</p>
+      ) : null}
       <TokenSection />
     </section>
   );
