@@ -50,8 +50,9 @@ class Buffer:
                               sends_externally=True, licence_note="Buffer terms apply to a live integration")
 
     def health(self) -> c.Health:
-        return c.Health(connected=bool(self.transport and self.settings and self.settings.channels),
-                        checked_at=self.ctx.clock.now())
+        connected = bool(self.transport and self.settings and self.settings.channels)
+        return c.Health(connected=connected, checked_at=self.ctx.clock.now(),
+                        detail=None if connected else "Buffer fixture transport or channel settings unavailable")
 
     def estimate(self, request: c.Request) -> c.Estimate:
         c.check_request(self, request)
