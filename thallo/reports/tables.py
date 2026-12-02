@@ -52,6 +52,7 @@ ARCHIVE_ONLY: dict[str, str] = {
 }
 
 EXCLUDED: dict[str, str] = {
+    "webinar_session": "active schedules are recreated by the receiving operator",
     "som_check": "provider observations are regenerated on the next scheduled check",
     "concierge_handover": "a visitor's contact and message, kept only to reply once and then erased; a copy would "
                           "outlive that consent",
