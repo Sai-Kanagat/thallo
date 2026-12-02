@@ -52,6 +52,7 @@ ARCHIVE_ONLY: dict[str, str] = {
 }
 
 EXCLUDED: dict[str, str] = {
+    "som_check": "provider observations are regenerated on the next scheduled check",
     "concierge_handover": "a visitor's contact and message, kept only to reply once and then erased; a copy would "
                           "outlive that consent",
     "counterfactual_link": "a private link's hash is a bearer credential; never exported, so a restored client "
