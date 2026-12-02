@@ -1,0 +1,17 @@
+[Script Info]
+Title: Thallo vertical clip captions (it)
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Noto Sans,55,&H00FFFFFF,&H00FFFFFF,&H4016110E,&H4016110E,0,0,0,0,100,100,0,0,3,14,0,2,100,180,422,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.00,Caption,,0,0,0,,Guarda il lavoro da vicino.
+Dialogue: 0,0:00:04.00,0:00:08.00,Caption,,0,0,0,,Scopri come si fa.
+Dialogue: 0,0:00:08.00,0:00:12.00,Caption,,0,0,0,,Cosa vorresti vedere la prossima volta?

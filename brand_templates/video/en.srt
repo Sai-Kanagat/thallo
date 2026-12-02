@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,000
+See the work up close.
+
+2
+00:00:04,000 --> 00:00:08,000
+Watch how it's done.
+
+3
+00:00:08,000 --> 00:00:12,000
+What would you like to see next?
