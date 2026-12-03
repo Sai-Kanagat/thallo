@@ -41,6 +41,11 @@ function providerName(code: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+function lastSuccess(value: string | null): string {
+  if (!value) return "No successful check recorded";
+  return `Last success ${new Date(value).toLocaleString()}`;
+}
+
 // Floor (manual) last, then by priority.
 const order = (a: ConnectionRow, b: ConnectionRow) => Number(a.is_floor) - Number(b.is_floor) || a.priority - b.priority;
 
@@ -144,6 +149,7 @@ function Row({ row, onDone }: { row: ConnectionRow; onDone: (m: string) => void 
         Quota {row.quota ?? "not reported"}. Key {row.has_secret ? "stored" : "none"}.
         {row.fixed_origin ? ` Sends to ${row.fixed_origin}.` : ""}
       </p>
+      <p className="fine">{lastSuccess(row.last_success_at)}. {row.next_action}</p>
       <div className="row">
         <button type="button" className="button small" onClick={() => run(() => post(`/api/connections/${row.id}/test`), `Tested ${row.provider}.`)}>
           Test
@@ -163,6 +169,11 @@ function Row({ row, onDone }: { row: ConnectionRow; onDone: (m: string) => void 
             <button type="button" className="button small danger"
                     onClick={() => run(() => post(`/api/connections/${row.id}`, undefined, "DELETE"), "Removed.")}>
               Remove
+            </button>
+            <button type="button" className="button small"
+                    onClick={() => run(() => post(`/api/connections/${row.id}/manual`),
+                                       "Manual handling is active for this capability.")}>
+              Use manual handling
             </button>
           </>
         ) : null}

@@ -174,9 +174,23 @@ def _cost_this_month(request: Request, ctx: Ctx) -> dict[tuple[str, str, str | N
     return totals
 
 
-def _view(row: Connection, registry: ConnectionRegistry, costs: Mapping, environ: Mapping[str, str]) -> dict:
+def _view(row: Connection, registry: ConnectionRegistry, costs: Mapping, environ: Mapping[str, str],
+          last_success_at: datetime | None = None) -> dict:
     shown = SETTABLE.get((row.capability, row.provider), ())
     health = registry.health.last_connected(row.tenant_id, row.id) if registry.health else None
+    floor = row.provider == MANUAL and row.scope == "tenant"
+    if floor:
+        next_action = "Manual handling is active."
+    elif not row.enabled:
+        next_action = "Turn it on to retry, or keep using manual handling."
+    elif health is False and row.mode is ConnectionMode.HOSTED and row.secret_ref is None:
+        next_action = "Add credentials, then test the connection again."
+    elif health is False:
+        next_action = "Check or replace the stored credentials, then test again."
+    elif health is None:
+        next_action = "Test the connection to check its status."
+    else:
+        next_action = "No action needed."
     return {
         "id": row.id, "capability": row.capability.value, "provider": row.provider, "mode": row.mode.value,
         "model": row.model, "role": row.role.value if row.role else None, "scope": row.scope,
@@ -184,11 +198,30 @@ def _view(row: Connection, registry: ConnectionRegistry, costs: Mapping, environ
         "settings": {k: row.settings[k] for k in shown if k in row.settings},
         "has_secret": row.secret_ref is not None,
         "health": None if health is None else ("connected" if health else "down"),
+        "last_success_at": last_success_at.isoformat() if last_success_at is not None else None,
+        "next_action": next_action,
         "cost_this_month_eur": str(costs.get((row.capability.value, row.provider, row.model), Decimal(0))),
         "quota": None,  # no provider reports quota yet
         "fixed_origin": fixed_origin(row.capability, row.provider, environ),
-        "is_floor": row.provider == MANUAL and row.scope == "tenant",
+        "is_floor": floor,
     }
+
+
+def _last_success(request: Request, ctx: Ctx, registry: ConnectionRegistry, connection_id: str) -> datetime | None:
+    """Return the latest successful test or, while healthy, the latest daily health sweep."""
+    with services(request).backend.tenant(ctx.tenant_id) as tx:
+        entries = tx.gate.get_audit_entries(ctx.tenant_id, "connection", connection_id)
+    latest = None
+    for entry in entries:
+        if entry.action != "connection.tested" or entry.payload.get("connected") is not True:
+            continue
+        if latest is None or entry.occurred_at > latest:
+            latest = entry.occurred_at
+    if registry.health and registry.health.last_connected(ctx.tenant_id, connection_id) is True:
+        last_run = registry.health.last_run(ctx.tenant_id)
+        if last_run is not None and (latest is None or last_run > latest):
+            latest = last_run
+    return latest
 
 
 @router.get("/connections")
@@ -202,7 +235,8 @@ def list_connections(request: Request) -> dict:
     env = services(request).environ
     by_cap: dict[str, list[dict]] = {c.value: [] for c in Capability}
     for r in rows:
-        by_cap[r.capability.value].append(_view(r, registry, costs, env))
+        last_success = None if r.provider == MANUAL else _last_success(request, ctx, registry, r.id)
+        by_cap[r.capability.value].append(_view(r, registry, costs, env, last_success))
     return {"capabilities": [{"capability": k, "connections": v} for k, v in by_cap.items()]}
 
 
@@ -258,6 +292,40 @@ def set_enabled(connection_id: str, body: EnabledBody, request: Request) -> dict
     except ConnectionsError as exc:
         raise conflict(str(exc)) from None
     return {"connection": _view(row, registry, {}, services(request).environ)}
+
+
+@router.post("/connections/{connection_id}/manual")
+def switch_to_manual(connection_id: str, request: Request) -> dict:
+    """Disable every non-manual connection for this capability and leave its floor enabled."""
+    ctx = member(request, CONNECTION_EDITORS, unsafe=True)
+    svc = services(request)
+    registry = _registry(request, ctx)
+    selected = _get(registry, ctx, connection_id)
+    if selected.provider == MANUAL:
+        raise conflict("manual handling is already active")
+
+    registry.ensure_manual(ctx.tenant_id, selected.capability)
+    rows = registry.connections.list_for_tenant(ctx.tenant_id)
+    floor = next((r for r in rows if r.capability is selected.capability
+                  and r.provider == MANUAL and r.scope == "tenant"), None)
+    if floor is None:
+        raise ApiError(503, "manual_unavailable", "the manual connection could not be prepared")
+
+    updates = []
+    disabled = []
+    for row in rows:
+        if row.capability is selected.capability and row.provider != MANUAL and row.enabled:
+            updates.append(row.model_copy(update={"enabled": False}))
+            disabled.append(row.id)
+    updates.append(floor.model_copy(update={"enabled": True}))
+    registry.connections.put_many(updates)
+    disabled.sort()
+    with svc.backend.tenant(ctx.tenant_id) as tx:
+        tx.audit.append(ctx.tenant_id, ActorRef.of(ctx.human()), "connection.manual_fallback",
+                        subject_kind="connection", subject_id=floor.id,
+                        payload={"capability": selected.capability.value, "disabled_ids": disabled})
+    return {"capability": selected.capability.value, "manual_connection_id": floor.id,
+            "disabled_connection_ids": disabled, "status": "manual"}
 
 
 @router.post("/connections/order")
@@ -342,4 +410,4 @@ def default_environ() -> dict[str, str]:
     return {k: os.environ[k] for k in keep if k in os.environ}
 
 
-__all__ = ["NOT_OFFERED", "SETTABLE", "default_environ", "fixed_origin", "router"]
+__all__ = ["NOT_OFFERED", "SETTABLE", "default_environ", "fixed_origin", "router", "switch_to_manual"]

@@ -157,6 +157,8 @@ export type ConnectionRow = {
   settings: Record<string, string | number | boolean>;
   has_secret: boolean;
   health: "connected" | "down" | null;
+  last_success_at: string | null;
+  next_action: string;
   cost_this_month_eur: string;
   quota: string | null;
   fixed_origin: string | null;
