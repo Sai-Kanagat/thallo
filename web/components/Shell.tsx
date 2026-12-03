@@ -12,6 +12,7 @@ import type { SessionView } from "@/lib/types";
 const NAV = [
   { href: "/review", label: "Review" },
   { href: "/plan", label: "Week" },
+  { href: "/morning", label: "Morning" },
   { href: "/growth", label: "Growth" },
   { href: "/voice", label: "Voice" },
   { href: "/leads", label: "Leads" },

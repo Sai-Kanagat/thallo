@@ -108,10 +108,10 @@ def test_stripe_boundary_is_visibly_mock_and_never_uses_network():
     assert result.url.startswith("https://payments.invalid/mock/")
 
 
-def test_route_classifications_default_to_interactive_and_block_api_tokens():
+def test_quote_routes_block_api_tokens():
     routes = [("POST", "/api/quotes"), ("GET", "/api/quotes"),
               ("GET", "/api/quotes/{quote_id}"), ("POST", "/api/quotes/{quote_id}/approve"),
               ("POST", "/api/quotes/{quote_id}/payment-reference")]
-    assert all(classify(method, path) is Access.INTERACTIVE for method, path in routes)
+    assert [classify(method, path) for method, path in routes] == [Access.INTERACTIVE] * 3 + [Access.HUMAN] * 2
     assert all(not token_may(frozenset({scope}), method, path)
                for scope in TokenScope for method, path in routes)

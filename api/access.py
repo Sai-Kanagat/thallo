@@ -63,6 +63,12 @@ ROUTES: dict[tuple[str, str], tuple[Access, Tool | None]] = {
     ("POST", "/api/engage/{item_id}/dismiss"): (IA, None),
     ("POST", "/api/engage/{item_id}/lead"): (IA, None),
     # reports: a person in the app only; approving or publishing a figure and the full export need one live
+    ("GET", "/api/morning"): (IA, None),
+    ("GET", "/api/quotes"): (IA, None),
+    ("POST", "/api/quotes"): (IA, None),
+    ("GET", "/api/quotes/{quote_id}"): (IA, None),
+    ("POST", "/api/quotes/{quote_id}/approve"): (H, None),
+    ("POST", "/api/quotes/{quote_id}/payment-reference"): (H, None),
     ("GET", "/api/reports/scoreboard"): (IA, None),
     ("GET", "/api/reports/memo"): (IA, None),
     ("GET", "/api/reports/receipts"): (IA, None),
@@ -128,6 +134,7 @@ ROUTES: dict[tuple[str, str], tuple[Access, Tool | None]] = {
     ("POST", "/api/connections/{connection_id}/secret"): (IA, None),
     ("DELETE", "/api/connections/{connection_id}"): (IA, None),
     ("POST", "/api/connections/{connection_id}/test"): (IA, None),
+    ("POST", "/api/connections/{connection_id}/manual"): (IA, None),
     # growth
     ("GET", "/api/growth"): (R, Tool("growth_get", "The growth model, stages and plays.")),
     ("POST", "/api/growth/preview"): (D, Tool("growth_preview",

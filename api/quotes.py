@@ -17,7 +17,7 @@ from api.context import PLAN_READERS, PLANNERS, member, services
 from api.errors import ApiError, not_found
 from thallo.contracts.actors import HumanOnlyViolation
 from thallo.contracts.ids import is_id
-from thallo.sales import Quote, QuoteBook, QuoteError
+from thallo.sales.quotes import Quote, QuoteBook, QuoteError
 
 router = APIRouter(prefix="/api/quotes")
 

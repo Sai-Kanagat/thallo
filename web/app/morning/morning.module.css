@@ -1,0 +1,36 @@
+.page { display: grid; gap: 48px; }
+.header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 8px 0 24px; border-bottom: 1px solid var(--rule); }
+.header h1 { margin-bottom: 8px; }
+.section { display: grid; gap: 16px; }
+.section h2 { margin: 0; font-size: 22px; line-height: 1.2; }
+.quiet { margin: 0; color: var(--ink-2); }
+.fine { margin: 0; color: var(--ink-2); font-size: 13px; }
+.outbound { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.outboundRow { display: grid; gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.outboundMeta { display: flex; justify-content: space-between; gap: 16px; color: var(--ink-2); font-size: 14px; }
+.outboundMeta strong { color: var(--ink); text-transform: capitalize; }
+.outboundMeta time, .money { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.copy { margin: 0; max-width: 760px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tableWrap { max-width: 100%; overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th, .table td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.table thead th { color: var(--ink-2); font-weight: 400; }
+.table tbody th { font-weight: 700; text-transform: capitalize; }
+.table td:nth-child(2), .table td:nth-child(3), .table td:nth-child(4) { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.listRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.owner { color: var(--ink-2); text-align: right; }
+.footer { padding-top: 16px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 13px; }
+
+@media (min-width: 900px) {
+  .page { gap: 56px; }
+  .section { max-width: 940px; }
+}
+
+@media (max-width: 520px) {
+  .header { align-items: stretch; flex-direction: column; }
+  .header button { align-self: flex-start; }
+  .listRow { grid-template-columns: minmax(0, 1fr); }
+  .owner { text-align: left; }
+  .table { min-width: 560px; }
+}
