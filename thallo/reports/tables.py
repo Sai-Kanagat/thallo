@@ -52,6 +52,7 @@ ARCHIVE_ONLY: dict[str, str] = {
 }
 
 EXCLUDED: dict[str, str] = {
+    "earned_reply_opt_in": "beta consent must be collected again for the destination tenant",
     "sales_quote": "customer quote and payment references stay with the originating tenant",
     "webinar_session": "active schedules are recreated by the receiving operator",
     "som_check": "provider observations are regenerated on the next scheduled check",
