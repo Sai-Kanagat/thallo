@@ -1,0 +1,29 @@
+{
+  "_provenance": "Hand-authored fixture payloads using documented provider field names. Identifiers, phone numbers, timestamps, and sources are synthetic. Recording fields and recording URLs are intentionally absent.",
+  "twilio_no_answer": {
+    "CallSid": "CA11111111111111111111111111111111",
+    "Direction": "inbound",
+    "CallStatus": "no-answer",
+    "From": "+393331234567",
+    "To": "+390510001111",
+    "Timestamp": "2026-01-05T08:59:30Z"
+  },
+  "twilio_completed": {
+    "CallSid": "CA22222222222222222222222222222222",
+    "Direction": "inbound",
+    "CallStatus": "completed",
+    "From": "+393331234567",
+    "To": "+390510001111",
+    "Timestamp": "2026-01-05T08:59:30Z"
+  },
+  "callrail_missed": {
+    "answered": false,
+    "customer_phone_number": "+393331234567",
+    "direction": "inbound",
+    "id": "CAL11111111111111111111111111111111",
+    "start_time": "2026-01-05T09:59:30+01:00",
+    "tracking_phone_number": "+390510001111",
+    "source": "Google Ads",
+    "campaign": "Spring enquiries"
+  }
+}
