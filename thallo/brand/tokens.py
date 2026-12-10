@@ -112,9 +112,14 @@ class FontFace(_Strict):
     local: tuple[str, ...] = Field(default=(), description="Installed font names to try, in order")
     files: tuple[str, ...] = Field(default=(), description="Font files inside the brand directory")
     weight: int = 400
+    line_metrics: tuple[float, float] | None = Field(
+        default=None, description="Ascent and descent as fractions of the font size; overrides the file's own "
+                                  "so a bundled font keeps the line height its templates were sized for")
 
     @model_validator(mode="after")
     def _some_source(self) -> FontFace:
+        if self.line_metrics is not None and not all(0 <= m <= 2 for m in self.line_metrics):
+            raise ValueError(f"font {self.family}: line_metrics must be between 0 and 2")
         if not self.local and not self.files:
             raise ValueError(f"font {self.family}: give local names or files")
         for n in self.local:

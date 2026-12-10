@@ -204,8 +204,13 @@ def _font_faces(brand: Brand) -> str:
         for role, face in sorted(st.fonts.items()):
             srcs = [f'local("{n}")' for n in face.local]
             srcs += [f'url("{brand.file(rel).as_uri()}")' for rel in face.files]
+            metrics = ""
+            if face.line_metrics is not None:
+                ascent, descent = face.line_metrics
+                metrics = (f" ascent-override: {ascent * 100:g}%; descent-override: {descent * 100:g}%;"
+                           " line-gap-override: 0%;")
             out.append(f'@font-face {{ font-family: "{font_alias(script, role)}"; src: {", ".join(srcs)}; '
-                       f"font-weight: {face.weight}; }}")
+                       f"font-weight: {face.weight};{metrics} }}")
     return "\n".join(out)
 
 

@@ -146,7 +146,7 @@ def test_real_missing_font_fails(chromium, brand_root):
     d = _brand_copy(brand_root)
     path = d / "script" / "tamil.json"
     data = json.loads(path.read_text())
-    data["fonts"]["body"]["local"] = ["No Such Font Thallo"]
+    data["fonts"]["body"]["local"], data["fonts"]["body"]["files"] = ["No Such Font Thallo"], []
     path.write_text(json.dumps(data))
     p = TemplateRender(FakeClock(FAKE_EPOCH), TemplateRenderSettings(), chromium, **demo(brand_root))
     with pytest.raises(RenderRejected, match="design.font_loaded"):
@@ -188,7 +188,7 @@ def test_output_run_reports_its_own_fonts(chromium, brand, book, tmp_path):
     d = _brand_copy(tmp_path)
     path = d / "script" / "tamil.json"
     data = json.loads(path.read_text())
-    data["fonts"]["body"]["local"] = ["No Such Font Thallo"]
+    data["fonts"]["body"]["local"], data["fonts"]["body"]["files"] = ["No Such Font Thallo"], []
     path.write_text(json.dumps(data))
     broken = plan_job(req("quote-01", _lang="ta"), brand=load_brand(d), book=book)
     fonts = chromium.pdf(compose([broken]), broken.width, broken.height).fonts

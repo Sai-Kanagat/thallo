@@ -2,8 +2,9 @@
   "script": "latin",
   "languages": ["en", "it"],
   "fonts": {
-    "display": {"family": "Georgia", "local": ["Georgia", "DejaVu Serif", "Liberation Serif"], "weight": 700},
-    "body": {"family": "Helvetica Neue", "local": ["Helvetica Neue", "Helvetica", "Arial", "Liberation Sans", "DejaVu Sans"]}
+    "display": {"family": "Gelasio", "local": [], "files": ["fonts/Gelasio.ttf"], "weight": 700,
+                "line_metrics": [0.917, 0.219]},
+    "body": {"family": "Arimo", "local": [], "files": ["fonts/Arimo.ttf"], "weight": 400}
   },
   "line_height": 1.25,
   "size_factor": 1.0,

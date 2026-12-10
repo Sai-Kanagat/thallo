@@ -2,8 +2,8 @@
   "script": "tamil",
   "languages": ["ta"],
   "fonts": {
-    "display": {"family": "Tamil Sangam MN", "local": ["Tamil Sangam MN", "Noto Sans Tamil Bold", "NotoSansTamil-Bold", "Noto Sans Tamil", "Noto Serif Tamil", "Latha"], "weight": 700},
-    "body": {"family": "Tamil Sangam MN", "local": ["Tamil Sangam MN", "Tamil MN", "Noto Sans Tamil Regular", "NotoSansTamil-Regular", "Noto Sans Tamil", "Latha"]}
+    "display": {"family": "Noto Sans Tamil", "local": [], "files": ["fonts/NotoSansTamil.ttf"], "weight": 700},
+    "body": {"family": "Noto Sans Tamil", "local": [], "files": ["fonts/NotoSansTamil.ttf"], "weight": 400}
   },
   "line_height": 1.4,
   "size_factor": 1.0,

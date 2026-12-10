@@ -35,12 +35,12 @@ body.batch { display: flex; flex-direction: column; align-items: flex-start; gap
 .slot:empty { display: none; }
 .soft { color: var(--fg2); }
 
-.t-display { font-family: var(--font-display); font-weight: var(--fw-display); font-size: calc(var(--fs-display) * var(--s) * var(--sf) * 1px); line-height: calc(var(--lh) * 0.92); }
-.t-h1 { font-family: var(--font-display); font-weight: var(--fw-display); font-size: calc(var(--fs-h1) * var(--s) * var(--sf) * 1px); line-height: calc(var(--lh) * 0.95); }
-.t-h2 { font-family: var(--font-display); font-weight: var(--fw-display); font-size: calc(var(--fs-h2) * var(--s) * var(--sf) * 1px); }
+.t-display { font-family: var(--font-display); font-weight: var(--fw-display); font-size: calc(var(--fs-display) * var(--s) * var(--sf) * var(--fit, 1) * 1px); line-height: calc(var(--lh) * 0.92); }
+.t-h1 { font-family: var(--font-display); font-weight: var(--fw-display); font-size: calc(var(--fs-h1) * var(--s) * var(--sf) * var(--fit, 1) * 1px); line-height: calc(var(--lh) * 0.95); }
+.t-h2 { font-family: var(--font-display); font-weight: var(--fw-display); font-size: calc(var(--fs-h2) * var(--s) * var(--sf) * var(--fit, 1) * 1px); }
 .t-body { font-size: calc(var(--fs-body) * var(--s) * var(--sf) * 1px); }
 .t-small { font-size: calc(var(--fs-small) * var(--s) * var(--sf) * 1px); }
-.big .t-h1 { font-size: calc(var(--fs-display) * var(--s) * var(--sf) * 1px); }
+.big .t-h1 { font-size: calc(var(--fs-display) * var(--s) * var(--sf) * var(--fit, 1) * 1px); }
 .pill { background: var(--c-accent); color: var(--c-on_accent); padding: calc(var(--g) * 0.35) calc(var(--g) * 0.8); border-radius: calc(var(--r-card) * var(--s) * 1px); }
 .bg-accent .pill, .bg-ink .pill, .bg-photo .pill { background: var(--c-paper); color: var(--c-ink); }
 
@@ -52,7 +52,8 @@ body.batch { display: flex; flex-direction: column; align-items: flex-start; gap
 
 /* photo beside or above the text, never under it */
 .split-left .photo { display: block; right: auto; width: 44%; }
-.split-left .frame { left: calc(44% + var(--m)); }
+.split-left .frame { left: calc(44% + var(--m)); --fit: 0.85; }  /* half the width: display type steps down */
+.script-tamil.split-left .frame { --fit: 0.75; }  /* Tamil words run wider than Latin ones */
 .split-left.logo-tl .logo, .split-left.logo-bl .logo { left: calc(44% + var(--m)); }
 .split-top .photo { display: block; bottom: auto; height: 40%; }
 .split-top .frame { top: calc(40% + var(--m)); }

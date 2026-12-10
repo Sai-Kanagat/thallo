@@ -207,7 +207,7 @@ def test_missing_font_fails(job):
     data["fonts"]["thallo-latin-body"] = False
     rep = lint_layout(job, parse_layout(data))
     assert fails(rep, "design.font_loaded")
-    assert "Helvetica Neue" in fails(rep, "design.font_loaded")[0].reason
+    assert "Arimo" in fails(rep, "design.font_loaded")[0].reason
 
 
 def test_canvas_and_slide_count(job):
