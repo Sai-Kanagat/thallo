@@ -299,6 +299,16 @@ def worst_contrast(color: str, stacks: Iterable[Iterable[Layer]]) -> float:
     return worst
 
 
+def _worst_base(color: str, stacks: Iterable[Iterable[Layer]]) -> str:
+    """The background behind the worst reading, and the layers it came from, for the failure message."""
+    text = parse_color(color)
+    pairs = [(contrast_ratio(over(text, base), base), base, stack) for stack in map(tuple, stacks)
+             for base in backgrounds(stack)]
+    _, base, stack = min(pairs, key=lambda p: p[0])
+    layers = ", ".join(layer.c + (" img" if layer.img else "") for layer in stack)
+    return f"rgb{tuple(round(v) for v in base[:3])} from [{layers}]"
+
+
 # ---------------------------------------------------------------------- geometry
 
 def _inside(r: tuple[float, ...], area: tuple[float, float, float, float]) -> bool:
@@ -343,7 +353,8 @@ def _lint_text(job: Job, b: Box, n: int | None, frame: tuple[float, ...] | None,
             found.append(_fail("design.contrast", f"{b.name}: {exc}", n))
         else:
             if ratio + 1e-9 < need:
-                found.append(_fail("design.contrast", f"{b.name} contrast {ratio:.2f}, needs {need:g}", n))
+                found.append(_fail("design.contrast", f"{b.name} contrast {ratio:.2f}, needs {need:g} "
+                                   f"(text {b.color} on {_worst_base(b.color, b.stacks)})", n))
     if not _inside(b.rect, safe_area):
         found.append(_fail("design.safe_zone", f"{b.name} is outside the safe zone", n))
     return found
