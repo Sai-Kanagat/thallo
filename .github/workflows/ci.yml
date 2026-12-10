@@ -31,8 +31,13 @@ jobs:
         run: >-
           docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.21.2
           git /repo --config /repo/.gitleaks.toml --redact --no-banner
+      # Ubuntu 24.04+ runners block unprivileged user namespaces through AppArmor, so Chromium's
+      # sandbox aborts at launch (exit -6). Allow them on this throwaway runner only; the renderer
+      # keeps its sandbox.
+      - name: allow the Chromium sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
       - run: pip install -e ".[dev]"
       - run: bash scripts/ci.sh

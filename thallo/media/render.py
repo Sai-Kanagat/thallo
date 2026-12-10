@@ -443,7 +443,8 @@ class ChromiumRenderer:
             done = subprocess.run(args, capture_output=True, timeout=self.timeout_s, check=False,  # noqa: S603
                                   cwd=work, text=True)
             if done.returncode != 0:
-                raise RendererUnavailable(f"chromium exited with {done.returncode}")
+                detail = (done.stderr or "").strip().splitlines()[-3:]
+                raise RendererUnavailable(f"chromium exited with {done.returncode}: {' | '.join(detail)[:400]}")
             return done.stdout, work
         except subprocess.TimeoutExpired:
             shutil.rmtree(work, ignore_errors=True)
