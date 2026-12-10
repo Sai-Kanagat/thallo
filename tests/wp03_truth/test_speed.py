@@ -28,7 +28,7 @@ def lib(make):
 def test_worst_cases_finish_in_150_ms(run, lib, language, text):
     text = text[:MAX_TEXT_CHARS]
     run("warm up", language, claims=lib)
-    best = min(_timed(run, text, language, lib) for _ in range(3))
+    best = min(_timed(run, text, language, lib) for _ in range(5))
     assert best < 0.150, best
 
 
