@@ -36,6 +36,9 @@ jobs:
       # keeps its sandbox.
       - name: allow the Chromium sandbox
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      # The Tamil brand fonts fall back to Noto Sans Tamil off macOS; the runner has none.
+      - name: install the brand fallback fonts
+        run: sudo apt-get update -q && sudo apt-get install -y -q fonts-noto-core
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
