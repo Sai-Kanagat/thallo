@@ -322,7 +322,7 @@ MEASURE_JS = r"""
             st.push({c: c.backgroundColor, img});
             if (n === s) break;
           }
-          b.stacks.push(st);
+          if (st.length) b.stacks.push(st);  // an unsampled point is no evidence of any colour
         }
       }
       boxes.push(b);

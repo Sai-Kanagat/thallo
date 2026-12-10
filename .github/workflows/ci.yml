@@ -36,9 +36,10 @@ jobs:
       # keeps its sandbox.
       - name: allow the Chromium sandbox
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      # The Tamil brand fonts fall back to Noto Sans Tamil off macOS; the runner has none.
-      - name: install the brand fallback fonts
-        run: sudo apt-get update -q && sudo apt-get install -y -q fonts-noto-core
+      # The renderer prefers Playwright's headless shell. Full Chrome's headless mode caps its window
+      # at the screen size, so the bottom of a tall card goes unmeasured. Use the same shell as local.
+      - name: install the Chromium headless shell
+        run: npx -y playwright@1.56.1 install --with-deps chromium-headless-shell
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
