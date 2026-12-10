@@ -423,7 +423,15 @@ class _Scan:
             i = idx[e - 1] + 1
             return i >= size or not _is_letter(folded[i])
 
-        seen: set[tuple[int, int]] = set()
+        # Kept spans never overlap, so sorted by start they are sorted by end too: an overlap check
+        # needs only the neighbours either side (was a scan of every span, quadratic on repeats).
+        starts: list[int] = []
+        ends: list[int] = []
+
+        def overlaps(a: int, b: int) -> bool:
+            k = bisect_left(starts, b)
+            return k > 0 and ends[k - 1] > a
+
         for pattern in name_patterns(self.names):
             j = compact.find(pattern)
             while j >= 0:
@@ -431,10 +439,12 @@ class _Scan:
                 end_ok = boundary_after(e) or (e < len(compact) and compact[e] == "s" and boundary_after(e + 1))
                 if boundary_before(j) and end_ok:
                     a, b = idx[j], idx[e - 1] + 1
-                    if not any(x < b and a < y for x, y in seen) and self.add(
+                    if not overlaps(a, b) and self.add(
                             FindingKind.NAMED_CUSTOMER, Severity.BLOCK, a, b, f"name outside a slot: {pattern!r}",
                             force=True):
-                        seen.add((a, b))
+                        k = bisect_left(starts, a)
+                        starts.insert(k, a)
+                        ends.insert(k, b)
                 j = compact.find(pattern, j + 1)
 
 
