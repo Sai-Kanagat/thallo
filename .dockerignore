@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+!.env.example
+**/__pycache__
+.venv
+web/node_modules
+web/.next
+uv.lock
+tests

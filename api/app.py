@@ -30,6 +30,7 @@ from api import (  # one router per line: parallel packages append without confl
     engage,
     errors,
     growth,
+    insights,
     leads,
     mcp,
     morning,
@@ -103,6 +104,7 @@ def create_app(svc: Services) -> FastAPI:
         tokens.router,
         console.router,
         mcp.router,
+        insights.router,
     ):
         app.include_router(r)
     return app

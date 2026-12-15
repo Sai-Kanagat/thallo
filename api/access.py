@@ -40,6 +40,14 @@ class Tool:
 R, D, H, IA = Access.READ, Access.DRAFT, Access.HUMAN, Access.INTERACTIVE
 
 ROUTES: dict[tuple[str, str], tuple[Access, Tool | None]] = {
+    # holdouts (WP-34) and counterfactual simulations (WP-31)
+    ("GET", "/api/holdouts"): (R, None),
+    ("POST", "/api/holdouts"): (IA, None),
+    ("POST", "/api/holdouts/{experiment_id}/observations"): (IA, None),
+    ("GET", "/api/holdouts/{experiment_id}/report"): (R, None),
+    ("GET", "/api/counterfactuals/{run_id}"): (R, None),
+    ("POST", "/api/counterfactuals/{run_id}/links"): (H, None),
+    ("POST", "/api/counterfactuals/links/{link_id}/revoke"): (H, None),
     # planner, nurture, engagement (wave 3): a person in the app only, except plain reads
     ("POST", "/api/plan/propose"): (IA, None),
     ("POST", "/api/plan/mirror"): (IA, None),
