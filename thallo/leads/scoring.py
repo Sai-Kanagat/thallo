@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Fit, heat and route: plain code, no model. Two numbers, never blended.
 
 Fit: the play's base plus every rule whose conditions all hold, clamped to 0..100. Some rule values

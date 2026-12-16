@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Slugs and human codes. Plain code, no model.
 
 - A slug is the opaque tail of a public redirect URL: 10 characters of lowercase base32

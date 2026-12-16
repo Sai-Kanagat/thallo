@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Measured posting windows, shrunk toward the channel's own average.
 
 Only completed D14 publication snapshots with both clicks and impressions contribute. A window is

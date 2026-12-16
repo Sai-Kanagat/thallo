@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The outcome pricing ledger: a statement in which every line links to the record that earned it.
 
 Rules this module holds, whatever the caller does:

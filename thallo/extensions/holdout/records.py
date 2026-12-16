@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The tables this package adds (migration 0048). Both are insert-only."""
 from __future__ import annotations
 

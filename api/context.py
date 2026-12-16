@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """What every route needs: the services, the session behind a request, CSRF and role checks.
 
 A route calls `member(request, roles, unsafe=...)`. It finds the session from the cookie, refuses

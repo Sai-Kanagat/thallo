@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """A model running on this machine, through Ollama's native chat API.
 
     POST {base_url}/api/chat

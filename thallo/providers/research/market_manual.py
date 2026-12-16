@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Manual market research intake. A person supplies dated sources; no data is inferred."""
 from __future__ import annotations
 

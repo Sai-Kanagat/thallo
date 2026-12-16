@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The tables this package adds (migration 0047). Every row is append-only; amounts are integer cents."""
 from __future__ import annotations
 

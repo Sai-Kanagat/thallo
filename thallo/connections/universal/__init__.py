@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Safe, transport-neutral primitives for universal CRM and webhook adapters.
 
 This package maps records and signs envelopes. It deliberately has no network

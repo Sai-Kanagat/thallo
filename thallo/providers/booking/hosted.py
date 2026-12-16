@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Shared code for hosted booking pages (Cal.com, Calendly). No `register` here.
 
 Both only read: the public booking link (built from slugs in settings; hosts are constants) and,

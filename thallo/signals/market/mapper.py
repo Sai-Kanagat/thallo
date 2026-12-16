@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Map untrusted market observations to proposal-only plan slot suggestions."""
 from __future__ import annotations
 

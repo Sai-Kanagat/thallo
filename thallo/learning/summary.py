@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Approval rate, never alone (QUALITY_BAR 4 and 9). The only way to get an approval rate from
 this package is `ApprovalWithOutcomes`, which cannot be built without one row per piece carrying
 its outcome slot. Outcome per piece is measured elsewhere (WP-18); a piece without one shows

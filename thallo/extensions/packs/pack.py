@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The claim pack file: a closed schema, canonical bytes, an Ed25519 signature, and export.
 
 A pack carries manufacturer facts only, never a client's own claims or anyone's personal data.

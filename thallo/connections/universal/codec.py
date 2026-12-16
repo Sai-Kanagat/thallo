@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Signed universal envelopes with clock-based freshness and atomic replay claims.
 
 The codec only encodes and verifies bytes. A caller owns transport and must supply

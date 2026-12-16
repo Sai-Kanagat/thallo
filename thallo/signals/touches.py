@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The own-logs reader: counts of this tenant's `touch` rows per day and kind (WP-12 writes them).
 Runs inside the caller's tenant transaction, so row-level security limits it to that tenant."""
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The signed-in tenant's previous-day morning page (WP-47).
 
   GET /api/morning  previous local day, 30-day channel cost and leak summary, owner queue

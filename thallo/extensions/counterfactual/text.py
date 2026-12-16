@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Hooks for the simulated week through a text connection. The instructions are one constant string; every
 quoted sentence travels in `untrusted_data`, never in the instructions. The reply is checked in code: a reply
 that is not the expected shape is an error and nothing is written. A billed call writes one cost ledger row.

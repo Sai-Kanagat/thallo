@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Industry claim packs (WP-33, module 36): manufacturer facts shared across clients.
 
 - `pack`: the closed file schema, canonical bytes, Ed25519 signing, privacy rules, `export_pack`

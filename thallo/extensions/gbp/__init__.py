@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Google Business Profile engine (WP-26, BUILD_PLAN module 27).
 
     inbox.py    reviews (API reply shape) and questions (by hand) in, as untrusted data

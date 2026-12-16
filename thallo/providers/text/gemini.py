@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Gemini, through the Generative Language REST API over plain HTTPS (no SDK is a dependency).
 
     POST https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent

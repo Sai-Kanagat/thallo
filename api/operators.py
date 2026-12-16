@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Which tenants an operator may see on the console. Owner-side only.
 
 `operator_member` (migration 0035) links identities to operators; it has RLS enabled with no

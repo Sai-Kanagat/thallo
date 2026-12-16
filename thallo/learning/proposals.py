@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Edits become rule proposals (BUILD_PLAN 2.7 and module 20). Pure code; time from a Clock.
 
 - Each edit is classified (`diffs.classify`). Typos and fact fixes never make voice rules: a typo is

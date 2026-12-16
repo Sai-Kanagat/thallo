@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Shared code for the analytics providers. No `register` here.
 
 Every provider in this folder answers an `AnalyticsRequest` with rows of the one shape

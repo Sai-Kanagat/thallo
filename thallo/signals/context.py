@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """What the intake stages for one pull, so a provider called through the registry can reach it.
 
 The contract's `AnalyticsRequest` carries no bytes and `ProviderContext` no database handle, so

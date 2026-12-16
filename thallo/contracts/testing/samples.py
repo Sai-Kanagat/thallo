@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """One valid sample request per request type, for the contract suite and fixtures."""
 from __future__ import annotations
 

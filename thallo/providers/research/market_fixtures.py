@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Fixed, explicitly fictional market research fixtures for offline demos and tests."""
 from __future__ import annotations
 

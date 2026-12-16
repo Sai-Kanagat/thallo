@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The learning loop's own tables (migration 0032). Shared tables (`edit`, `rule_proposal`,
 `voice_rule`, `prompt_version`, `approval`) are used as the contracts define them."""
 from __future__ import annotations

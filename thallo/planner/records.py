@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The planner's own tables (migration 0033). Core tables (`idea`, `brief`, `forecast`,
 `forecast_score`, `plan_slot`) are used as they are; these rows hold what core has no column for.
 

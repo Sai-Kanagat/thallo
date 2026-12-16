@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Reply drafts for the seller. AI researches and drafts; a human edits and sends.
 
 A drafter returns text only. It never sees a recipient address and has no way to send. Lead text

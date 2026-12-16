@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Google Business Profile posts (WP-26). Text posts only; everything else falls to the manual pack.
 
 API, from developers.google.com/my-business/reference/rest/v4 (read 20 Nov 2026; the fixtures in

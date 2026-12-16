@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Truth ledger of the original engine, kept until WP-06 ports the engine to `truth.compiler`.
 
 The original rule was "a factual sentence must carry a [[C-0001]] reference", which made the

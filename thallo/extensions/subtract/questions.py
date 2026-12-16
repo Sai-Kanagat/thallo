@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Sellers log what customers ask and why deals are lost.
 
 The customer's question is kept as data only. It never becomes a claim and never becomes a source

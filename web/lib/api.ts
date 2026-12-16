@@ -1,3 +1,4 @@
+// Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 // The only way the app talks to the API: same origin, cookie session, CSRF header on every
 // state-changing call. Nothing is ever queued or retried offline: an approval made offline fails
 // and says so, and the person approves again when back online.

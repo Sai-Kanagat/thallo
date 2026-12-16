@@ -1,3 +1,4 @@
+// Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 import { ApiError, get, getSession } from "@/lib/api";
 
 import { type Memo, renderReport } from "./whitelabel";

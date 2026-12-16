@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Postiz Cloud. The origin is a constant in code: the key only ever goes to api.postiz.com.
 Everything else is in `postiz_base.py`."""
 from __future__ import annotations

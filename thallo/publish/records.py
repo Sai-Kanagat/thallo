@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The publisher's own table (migration 0022): where one publication's send stands.
 
 `publication` (core, one row per variant) has no state column, and "in flight", "sent but the

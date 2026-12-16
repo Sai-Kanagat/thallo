@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The check stack (WP-07). See `stack.py` for the order and the rules.
 
 - `stack`: `run_stack`, `write_stack`, `FinishedPiece`, `Context`, `Settings`, the repair loop

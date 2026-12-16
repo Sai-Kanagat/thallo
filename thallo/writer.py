@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Drafting. Evidence and rules go in; the truth ledger still checks what comes out."""
 from __future__ import annotations
 

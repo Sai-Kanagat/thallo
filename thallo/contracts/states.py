@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """State machines. Code decides what happens next; these tables say what is legal.
 
 Each machine is a set of states plus allowed transitions. `Machine.check` raises

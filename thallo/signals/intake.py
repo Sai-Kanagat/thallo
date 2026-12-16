@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Run one analytics pull and record it: the raw reply in `signal_pull`, each day's value in
 `signal` (kind 'metric'), and every metric that did not come back in `missing`.
 

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Shared Google auth for GA4 and Search Console. No `register` here.
 
 The vault holds one JSON object per connection: {"client_id", "client_secret", "refresh_token"},

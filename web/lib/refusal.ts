@@ -1,3 +1,4 @@
+// Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 // A refused approval names what stopped it, in the card's own words, and the next step. The API's
 // message carries row ids, so the names come from the card as the server sees it after the refusal.
 

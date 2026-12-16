@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Newsletter (WP-29, BUILD_PLAN module 31).
 
     issue.py    pieces that beat their forecast in, one issue variant out, left for the gate

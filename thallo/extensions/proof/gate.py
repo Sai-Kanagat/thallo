@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Withdrawn proof never passes the gate, whatever the variant's content hash.
 
 Approval and check_publish both read a variant's check rows through the gate repository's

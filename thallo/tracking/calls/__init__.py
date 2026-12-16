@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Fixture-first call normalization, attribution and missed-call drafts (WP-44).
 
 This package never talks to a telephony provider. Provider payloads enter through the fixture

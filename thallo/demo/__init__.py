@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Demo client (WP-25): a fictional business and a month you can replay on the fake clock.
 
 Everything here is a simulation. Every provider is a mock(), nothing leaves the process, and every

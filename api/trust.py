@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The trust screen (WP-20): the ladder per task type, canaries, breakers, the weekly hand audit.
 
   GET  /api/trust                          every task type: level, window, bound, what blocks a raise

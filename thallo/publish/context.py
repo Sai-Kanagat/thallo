@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The bytes the publisher verified, handed to the provider in process.
 
 `PublishRequest` carries the media hashes but no bytes, and the connection contract is frozen. So

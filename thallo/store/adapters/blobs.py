@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Where media bytes live. The gate hashes the bytes it reads here, never a stored hash.
 
 `BlobStore` is the small Protocol the gate adapter reads through. `LocalBlobStore` keeps files on

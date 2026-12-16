@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The audit log's `AuditStore` over Postgres (WP-01 follow-up to WP-04).
 
 Insert only. The app role has no UPDATE or DELETE on audit_log (migration 0010), and this class

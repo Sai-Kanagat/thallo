@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Write a gate change in one transaction (gate/AUDIT.md, "One transaction per change").
 
     with database.tenant(tenant_id) as repo:

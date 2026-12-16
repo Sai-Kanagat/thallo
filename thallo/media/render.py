@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Template renderer (BUILD_PLAN 2.7 "Render", module 9).
 
 Three steps, kept apart so the lint can be tested with no browser:

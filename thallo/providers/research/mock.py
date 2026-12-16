@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Deterministic mock for the research capability: no outside calls, no cost.
 
 It answers like a well-behaved provider: every item carries `published_on` and every date is before the

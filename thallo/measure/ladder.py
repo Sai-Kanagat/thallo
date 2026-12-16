@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The outcome ladder per piece, and three source signals side by side (BUILD_PLAN 2.6).
 
 A piece is a variant that went live at least MATURE_DAYS before now. Rungs, highest first:

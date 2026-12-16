@@ -78,3 +78,13 @@ scripts/ci_web.sh
 ## Documents
 
 [Build plan](docs/BUILD_PLAN.md) · [Quality bar](docs/QUALITY_BAR.md) · [Contracts](docs/contracts.md) · [Setup](docs/SETUP_FOR_SAI.md) · [Agent rules](AGENTS.md)
+
+## License
+
+Thallo is licensed under the GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later), see [LICENSE](LICENSE).
+
+Anyone who runs a modified version as a network service must make their modified source available to its users.
+
+The "Thallo" name and logo are not covered by the license.
+
+Bundled fonts keep their own SIL Open Font License terms, see [NOTICE](NOTICE).

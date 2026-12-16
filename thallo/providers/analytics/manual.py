@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Manual analytics: a person uploads a CSV or types the numbers. Nothing is invented; metrics come back missing."""
 from __future__ import annotations
 

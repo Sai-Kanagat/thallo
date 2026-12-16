@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The tables this package adds (migration 0049).
 
 - `panel_round`: one sealed round. The panel's ranking and the naive baseline (the options in the

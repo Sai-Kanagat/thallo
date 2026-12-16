@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Profile field changes (hours, categories, description, phone, website) as proposals.
 
 A proposal is the current value, the proposed value, its hash and a reason. Values are validated

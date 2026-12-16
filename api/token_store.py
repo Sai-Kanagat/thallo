@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """API tokens at rest. Owner-side only: `api_token` (migration 0035) has no grant to the app role.
 
 A token is `thl_` plus 43 random url-safe characters. The store keeps its SHA-256 and a short

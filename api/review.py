@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The review deck: one card per bundle in review, and approve, edit, reject, withdraw.
 
 The card is built from the gate's own loader and functions (`load_bundle`, `build_snapshot`,

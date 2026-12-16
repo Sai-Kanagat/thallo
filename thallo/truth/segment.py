@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Sentence segmentation, for display and writer feedback only.
 
 This is not a security boundary. The compile step decides from spans alone (`compiler.scan` and

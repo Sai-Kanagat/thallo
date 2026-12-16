@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The self-report question: "How did you hear about us?". The third independent signal next to the
 link and the code. Answers are a fixed option key; free text is never stored here (untrusted text
 belongs only in `untrusted_data`)."""

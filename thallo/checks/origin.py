@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Where media bytes came from, decided by the source that produced them, never by a caller's label
 (WP-07 security review, ruling 2).
 

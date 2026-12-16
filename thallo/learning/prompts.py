@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Prompt registry and the change gate (module 24). Nothing goes live on a failed eval run.
 
 - `PromptRegistry` versions prompts per tenant on the shared `prompt_version` table: the body is

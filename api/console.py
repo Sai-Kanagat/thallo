@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The operator console (WP-24): every client of the signed-in operator on one screen.
 
   GET /api/console    queue health, cost against cap, breaker trips, prompt versions, eval results,

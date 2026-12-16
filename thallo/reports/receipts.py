@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The public receipts page. Private by default; publishing is a person's act.
 
 Flow: `draft` writes one private row per target for a month (figures from `targets`, five plain

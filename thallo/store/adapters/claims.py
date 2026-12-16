@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Truth's `ClaimRepository` and `ClaimUsage` over Postgres (WP-01 follow-up to WP-03).
 
 Claims are append-only by version: rows are unique on (tenant_id, code, version). `save` inserts

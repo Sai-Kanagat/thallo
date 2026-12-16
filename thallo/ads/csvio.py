@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Spend CSV in, safe CSV out. A file is untrusted: it is parsed whole and refused whole, errors name a
 line and a column and never quote a cell, and nothing in it can name a budget, a state or a new campaign.
 

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Counterfactual Quarter (WP-31): a labelled simulation of what we would have planned, from public pages dated
 before a cut-off. It refuses on thin evidence and sends nothing."""
 from thallo.extensions.counterfactual.records import (

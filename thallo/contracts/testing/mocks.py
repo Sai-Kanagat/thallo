@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """A deterministic mock provider for every capability.
 
 Same request in, same result out, no network, no keys, no cost. Used by every test and by

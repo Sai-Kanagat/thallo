@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Manual messaging: returns a click-to-chat link for the seller's own app. It never sends anything."""
 from __future__ import annotations
 

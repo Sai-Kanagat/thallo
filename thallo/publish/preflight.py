@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Per channel rules the publisher checks before it claims a send, and the pre-flight that runs
 the same rules plus the gate three days ahead, so a person has time to fix what would block.
 

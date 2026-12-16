@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Who may sign in, and into which tenants. Owner-side only: the app role has no access to
 `identity` (migration 0012), so these lookups never run as the app role.
 

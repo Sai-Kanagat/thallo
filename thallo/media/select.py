@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Which media a piece uses, and which requests to make when it has none (WP-11).
 
 Plain rules, no model:

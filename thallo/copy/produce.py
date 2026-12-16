@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Copy production (BUILD_PLAN module 8, section 2.7 "Copy", WAVE2_ADDENDUM WP-06).
 
     outcome = produce_copy(registry=..., tenant=..., brief=..., claims=library(repo, tenant.id),

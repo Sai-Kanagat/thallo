@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """HubSpot (CRM, one-way push of contacts). Only with the operator's `THALLO_CRM_LIVE_SYNC=1` in
 the environment (never a setting) and a private-app token in the vault. Otherwise `estimate()`
 raises `ProviderUnavailable` and the registry falls through to the manual CSV connection.

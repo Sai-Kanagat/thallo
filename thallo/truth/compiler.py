@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The compile step (BUILD_PLAN 2.7, "Facts: make errors impossible to type").
 
 The writer's text carries slots like `{{C-0012}}`. Two layers check it, kept apart in code

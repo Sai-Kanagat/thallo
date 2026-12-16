@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Reads and writes for the growth model and the play editor, over one tenant transaction.
 
 `tx` is any tenant-scoped repository with `get`, `list_all`, `insert` and `update` (the store's

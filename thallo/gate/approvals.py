@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Approvals: a named, verified human says yes to one exact bundle root hash (WP-04).
 
 Nothing here writes. A grant or a void returns a `GateChange`: the approval rows, the bundle and

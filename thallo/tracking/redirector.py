@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The public redirector behind THALLO_REDIRECT_PREFIXES: `<prefix><slug>` to the stored destination.
 
 Safety rules, each with a test (tests/wp12_tracking):

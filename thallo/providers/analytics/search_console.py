@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Google Search Console, Search Analytics query (developers.google.com/webmaster-tools/v1/
 searchanalytics/query, read 19 Nov 2026; fixtures are hand-written from that page, not captured
 from a live server).

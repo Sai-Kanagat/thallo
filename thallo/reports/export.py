@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The full client export (module 32) and its import into an EMPTY client.
 
 Layout of an export folder (format version 1, plain open files):

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Taste ledger: repeated human edits become proposed rules, accepted by a person."""
 from __future__ import annotations
 

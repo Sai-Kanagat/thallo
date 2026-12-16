@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Slot filling. The writer emits `{{C-0012}}`; code fills the value and unit in the right language.
 
 Filling is reached only through `compiler.build`, which compiles first and checks the output after.

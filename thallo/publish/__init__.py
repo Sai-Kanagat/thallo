@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The publisher (WP-08). Read `publisher.py` first; `records.py` explains the send states."""
 from thallo.publish.bench import Benched, bench_variant, fill_from_bench, mark_missed, slot_published
 from thallo.publish.context import SendContext, StagedMedia, current, staged

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Base for manual providers: a person does the step.
 
 A manual run never makes an outside call. It returns the result type the capability expects,

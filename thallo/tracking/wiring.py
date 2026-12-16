@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Directories and the click recorder for the redirector.
 
 - `PgLinkDirectory(url)`: connects with THALLO_REDIRECT_DATABASE_URL, a login that is a member of

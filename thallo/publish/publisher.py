@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The publisher (WP-08): sends only approved bytes, once, and proves what landed.
 
 It is the only caller of `gate.check_publish`. One `publish()` is three steps:

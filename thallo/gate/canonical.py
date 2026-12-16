@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The canonical form and the bundle root hash. Written down in CANONICAL_FORM.md; keep both in step.
 
 A bundle root hash covers, for every variant: its canonical text, every media file's bytes

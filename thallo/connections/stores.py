@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Storage seams. Each store is a Protocol with an in-memory implementation.
 
 WP-01's `app_enable_tenant_rls` was not in this worktree, so no migration ships with WP-02. The

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """A keyed MAC on every approval grant (WP-04).
 
 The audit chain hash is public: anyone who can insert a row can append a well-linked entry. So

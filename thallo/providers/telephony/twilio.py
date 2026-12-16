@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Normalize a Twilio Voice status callback fixture, without validating webhooks or networking."""
 from __future__ import annotations
 

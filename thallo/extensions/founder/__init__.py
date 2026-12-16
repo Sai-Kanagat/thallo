@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Founder profile desk (WP-29, BUILD_PLAN module 30).
 
     desk.py     the founder's own answers in, one personal-profile variant out, left for the gate

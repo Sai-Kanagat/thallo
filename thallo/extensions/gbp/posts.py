@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """GBP posts and photo updates as ordinary pieces, left for the check stack, the gate and the publisher.
 
 `build_post` takes post text with claim slots (from copy production or a person), runs it through

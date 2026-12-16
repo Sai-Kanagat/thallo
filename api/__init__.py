@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The web API (WP-09): login by identity, tenant switch, review deck, week plan, connections.
 
 Rules every route follows:

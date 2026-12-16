@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Resend (email API). Sends one plain-text email, only with a person's tap and the operator's live
 switch on (see live_base.py). Otherwise the manual mailto link opens the seller's own mailbox.
 

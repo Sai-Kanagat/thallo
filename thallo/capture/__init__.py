@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Source capture (WP-10): weekly questions, voice answers, the long interview, shot lists.
 
 - `records`: the capture tables (migration 0026).

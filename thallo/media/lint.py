@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Design lint, in code (BUILD_PLAN 2.7). Layer CODE. Every verdict is PASS or FAIL, never FLAG.
 
 Two halves, both plain functions with no browser:

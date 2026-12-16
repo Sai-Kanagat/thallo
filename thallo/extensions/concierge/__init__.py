@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Disclosed concierge (WP-39): an AI-labelled assistant that answers only from verified claims."""
 from thallo.extensions.concierge.limits import RateLimiter
 from thallo.extensions.concierge.records import ConciergeHandover, ConciergeSetting, ConciergeTopic, HandoverState

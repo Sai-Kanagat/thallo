@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Proof, referral and customer voice (WP-28, module 29). See `service.py` for the rules."""
 from thallo.extensions.proof.records import (
     AskKind,

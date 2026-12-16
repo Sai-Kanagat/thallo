@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Autonomy state per tenant and task type, over one tenant transaction.
 
 `tx` is the API backend's tenant transaction (memory or Postgres): get, list_all, insert, update,

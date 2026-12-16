@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Templates, channel sizes and the rotation rule (BUILD_PLAN 2.7).
 
 `brand_templates/manifest.json` holds six format families. Each family has one HTML slide

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """WP-37 manual webinar planning. Briefs must enter the normal review and delivery paths."""
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta

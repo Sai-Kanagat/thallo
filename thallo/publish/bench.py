@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The evergreen bench: approved pieces waiting to fill a slot that would otherwise go empty.
 
 All state moves go through the contract machines, `VARIANT` and `PLAN_SLOT`, as compare-and-set

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Deterministic triage. Plain rules, no model: abuse and crisis never depend on a model.
 
 Precedence: crisis, abuse, lead, complaint, spam, praise. A crisis or abuse match wins over

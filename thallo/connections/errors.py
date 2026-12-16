@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Errors raised by the connections layer. Messages never carry a secret value."""
 from __future__ import annotations
 

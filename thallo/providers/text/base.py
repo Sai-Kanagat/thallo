@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Shared machinery for the HTTP text providers (Claude, Gemini, OpenAI-compatible, local).
 
 Each vendor is one file in this package with its own `register(registry)`. This module holds what

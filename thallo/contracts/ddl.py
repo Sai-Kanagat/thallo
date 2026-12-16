@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Render Postgres DDL from the row models, so the schema and the types cannot drift.
 
     python -m thallo.contracts.ddl > db/migrations/0001_core.sql

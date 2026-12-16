@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The eight targets (BUILD_PLAN 1, module 22), computed from the tenant's own rows.
 
 Deterministic code, no model calls. Every target returns its value, its sample size, its method,

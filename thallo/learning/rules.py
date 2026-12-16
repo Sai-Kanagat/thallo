@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Typed voice rules. The legacy taste ledger (`thallo/taste.py`) kept rules as strings; here each
 rule is a typed object that can say, in code, whether a text breaks it. A rule that cannot be
 checked in code is not a rule.

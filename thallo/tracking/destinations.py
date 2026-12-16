@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """What a tracked link may point at. Checked when the link is minted and again at every redirect.
 
 A destination is accepted only if it is:

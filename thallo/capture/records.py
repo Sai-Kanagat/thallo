@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The capture tables (migration 0026). What people said lives on `source`; these rows point at it."""
 from __future__ import annotations
 

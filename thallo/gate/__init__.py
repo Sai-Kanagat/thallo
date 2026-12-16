@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The gate. Every outbound action passes here. Nothing else may call a publisher.
 
 `legacy` keeps the original engine's Gate and content_hash working until WP-08 ports the

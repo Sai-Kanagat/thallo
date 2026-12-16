@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """In-memory rate limits, per process. Nothing is written to disk; keys are held only for the window."""
 from __future__ import annotations
 

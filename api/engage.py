@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The engagement inbox's API (WP-23). Every route goes through `member`; the tenant and the acting
 person come only from the session. There is no send route: a person copies the suggestion or opens
 the item in its platform, replies there, and marks it handled.

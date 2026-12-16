@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Local cuts and captions of a real clip with ffmpeg.
 
 Serves `VideoRequest(action="cut" | "caption")` on one input clip named by its sha256. The clip is

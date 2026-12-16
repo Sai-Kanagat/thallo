@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The weekly hand audit: 20 sentences from the week's approved pieces, checked by a person.
 
 Counting checkable sentences, not posts, is how a factual error rate under 1% can be shown at

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The vault: secrets encrypted at rest with AES-256-GCM.
 
 - The master key comes from the environment variable THALLO_VAULT_KEY (base64 of 32 bytes) and

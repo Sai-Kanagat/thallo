@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Suggested replies. Text only: a suggester never sees a send path, a recipient or a token.
 
 The comment travels in `TextRequest.untrusted_data`, never in the instructions. The plain suggester

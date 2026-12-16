@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """May this person be messaged on this channel? Checked before a draft is made for sending, and
 again at the moment a person taps send. Fails closed.
 

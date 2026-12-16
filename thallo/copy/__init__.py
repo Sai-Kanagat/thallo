@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Copy production (WP-06): three candidates, the truth compile with repair loops, the slop
 catalogue, selection with a stored reason, and the per-piece cost cap. See `produce.py`."""
 from thallo.copy.persist import write_outcome

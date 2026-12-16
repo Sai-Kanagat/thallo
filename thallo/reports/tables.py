@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Which tenant tables the client export carries, and which it leaves out and why.
 
 `EXPORTED` is an explicit list, parents before children (the order a restore inserts in; a test

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Pipeline mirror (module 17): what happened after the booking, as a projection of rows the lead
 desk already writes. `Desk.outcome` is the only writer of `deal` and `outcome`; this module reads.
 

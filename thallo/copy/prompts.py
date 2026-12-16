@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The writer's prompts. `instructions` holds only fixed rules written here plus values from closed
 sets or validated formats: the channel enum, the language enum, a length limit and claim slot codes
 matching `C-NNNN`. Every free-text value (the brief's audience, job, message and call to action, the

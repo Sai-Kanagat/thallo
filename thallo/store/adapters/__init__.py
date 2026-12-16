@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Postgres implementations of what the gate, the audit log and the truth library read and write.
 
 Every adapter wraps one `TenantRepo` (one tenant transaction from `Database.tenant`), so row-level

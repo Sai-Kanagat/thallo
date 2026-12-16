@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Cost breakers: per run and per day, per tenant, per provider and global. They stop spending
 and fail closed.
 

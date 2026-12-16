@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The trust tables (migration 0030). `autonomy_state`, `incident` and `cost_ledger` are core
 (0001); these rows hold what the ladder, the canaries, the breakers and the weekly audit need
 beyond those counters."""

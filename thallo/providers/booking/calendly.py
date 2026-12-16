@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Calendly (booking, hosted, read only). The public page is https://calendly.com/{user}/{event_slug}.
 
 Open times, from developer.calendly.com/openapi/calendly-api.yaml (read 19 Nov 2026; fixtures

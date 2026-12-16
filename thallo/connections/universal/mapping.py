@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Allowlisted field maps and formula-safe CSV round trips for universal connectors."""
 from __future__ import annotations
 

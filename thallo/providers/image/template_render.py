@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Local template render: brand tokens plus an HTML template, rendered by headless Chromium.
 
 Serves `ImageRequest(purpose="template_render")`. The result's sha256 is of the PNG or PDF bytes

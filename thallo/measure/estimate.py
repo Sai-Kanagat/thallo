@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Shrinkage, so small numbers stay humble (BUILD_PLAN 2.6).
 
 A rate here is outcomes per piece on one rung of the ladder. Each attribute's rate is a

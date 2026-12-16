@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The fortnightly issue (WP-29, BUILD_PLAN module 31): built from the pieces that beat their forecast.
 
     picks = winners(tx, period_end=today)

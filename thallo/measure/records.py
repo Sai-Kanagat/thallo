@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The one table this package adds (migration 0038). Not part of `thallo.contracts`.
 
 `decision_proposal`: one monthly proposal (keep, change, stop) or the month's "no decision", with

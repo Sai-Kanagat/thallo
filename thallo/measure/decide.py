@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Monthly decisions: keep, change, stop, or "no decision this month" (BUILD_PLAN 2.6).
 
 For each dimension (pillar, channel, format) every value is compared with the rest of the brand:

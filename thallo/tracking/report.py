@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The guard on module 14: the share of leads with no source, reported weekly.
 
 A lead has a source when any of its person's touches names a variant or an ad (link, code or form)

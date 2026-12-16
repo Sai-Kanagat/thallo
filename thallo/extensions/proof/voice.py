@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Buyer-language notes: the customer's own phrases, for briefs and the buyer panel (module 35).
 
 Deterministic, no model. Phrases come only from recordings a proof consent names, while that

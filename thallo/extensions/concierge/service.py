@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Answer, offer the booking link, or hand over. Returns text to a caller; there is no send path.
 
 Rules this module holds, whatever the caller does:

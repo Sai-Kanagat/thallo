@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Drafted review replies and answers to questions. There is no send path.
 
 `draft_reply` asks the writer (DRAFT role through the registry, or a person on the manual floor)

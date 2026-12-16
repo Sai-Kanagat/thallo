@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Counterfactual Quarter (WP-31): what the system would have planned for a company, from public pages only.
 
 Rules this module holds, whatever the researcher or the caller does:

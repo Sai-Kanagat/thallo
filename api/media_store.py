@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Media bytes for the review deck, confined to the tenant's folder under THALLO_BRAND_ROOT.
 
 One reader serves both the gate repository (what is hashed) and the media route (what the

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Deterministic mock for the automation_hooks capability. Wraps the contract mock: no outside calls, no cost."""
 from __future__ import annotations
 

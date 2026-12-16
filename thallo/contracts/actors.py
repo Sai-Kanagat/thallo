@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Who did something.
 
 Every write and audit entry names an Actor. Human-only actions (BUILD_PLAN 2.8) go through

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The ads desk: campaigns registered paused, proposals, signatures, a change checklist and two rules.
 
 What money can do here:

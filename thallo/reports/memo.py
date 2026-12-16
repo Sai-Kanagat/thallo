@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The monthly memo: what went out, what it did, what it cost, what to look at next. Plain text,
 deterministic, no model call. Misses come first. Every figure carries its sample size and method.
 It reports what the rows say; "levers" are the plan's own list of what moves each target

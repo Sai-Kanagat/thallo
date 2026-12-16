@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The MCP server (WP-24): JSON-RPC 2.0 over HTTP POST, JSON responses (no streaming, no SDK).
 
   POST /api/mcp     Authorization: Bearer thl_...   methods: initialize, ping, tools/list, tools/call

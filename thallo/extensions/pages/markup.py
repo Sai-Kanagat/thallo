@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The page format, one text that is both the variant the gate hashes and the page that is exported.
 
 The writer produces slot-bearing text in a small block markup, so the truth compiler reads every

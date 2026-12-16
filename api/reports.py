@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Scoreboard, monthly memo, receipts and the full client export (WP-21).
 
   GET  /api/reports/scoreboard?period=YYYY-MM   the eight targets, misses first, each with method and sample size

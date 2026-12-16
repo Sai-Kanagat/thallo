@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Every entry point turns into a `touch` tied to the variant or ad that caused it.
 
 Entry points, each inside one tenant transaction (`tx` as in links.py):

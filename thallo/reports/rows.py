@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Read-only row models for tenant tables that other packages write with raw SQL (migrations 0028,
 0036, 0037, 0041). They exist so the client export can carry those tables as typed rows; nothing
 here writes to them in normal operation. Columns follow the migrations exactly; the database's own

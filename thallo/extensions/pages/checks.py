@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Code checks on an answer-first page. Pattern-level ideas from AEO and GEO page checkers and from
 sitemap and JSON-LD validators, ported as plain rules (QUALITY_BAR section 10, intake level 1).
 

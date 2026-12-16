@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The engagement inbox's one table (migration 0034). See the migration for what each column means."""
 from __future__ import annotations
 
