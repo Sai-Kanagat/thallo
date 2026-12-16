@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Manual publishing: the system prepares the exact approved copy pack, a person posts it and confirms the live link.
 
 Nothing is ever published from here."""

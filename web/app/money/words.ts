@@ -1,3 +1,4 @@
+// Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 export type Campaign = {
   id: string; platform: string; name: string; role: string; state: string; external_id: string | null;
   daily_budget: string | null; spend_total: string | null; days: number; tracked_visits: number; booked: number;

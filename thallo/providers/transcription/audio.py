@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Reading a recording back from the tenant's folder, for the transcription providers.
 
 Capture (`thallo/capture/service.py`) stores each recording as `<root>/<tenant_id>/capture-<sha256>`

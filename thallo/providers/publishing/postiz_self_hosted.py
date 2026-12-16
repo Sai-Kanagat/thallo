@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """A Postiz the operator runs. Its origin comes ONLY from the operator's environment:
 
     THALLO_POSTIZ_SELF_HOSTED_ORIGIN   exactly one origin, https://host[:port], no path

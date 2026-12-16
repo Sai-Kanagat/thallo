@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Repeated questions and repeated loss reasons become idea candidates.
 
 Plain code. Questions in one language are grouped when their words overlap enough (Jaccard,

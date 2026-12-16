@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Shared code for the two Postiz providers (hosted and self-hosted). No `register` here.
 
 Public API, from docs.postiz.com (read 15 Nov 2026; the test fixtures are written by hand from

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Signal intake (WP-16, BUILD_PLAN module 6): pull what happened on each connected source each
 night, keep the raw pull, and store every metric as a value or as missing (never as zero).
 

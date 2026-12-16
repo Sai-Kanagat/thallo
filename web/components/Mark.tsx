@@ -1,3 +1,4 @@
+// Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 // The Thallo mark from the public page: a tile, a leaf and its vein. Colours come from CSS so the
 // tile inverts in dark mode and the leaf stays cobalt.
 export function Mark({ className = "brand-mark" }: { className?: string }) {

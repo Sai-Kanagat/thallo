@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Claude, through the Messages API over plain HTTPS (no SDK is a dependency).
 
     POST https://api.anthropic.com/v1/messages

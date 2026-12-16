@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 # ruff: noqa: E501  (a table of sentences reads better one entry per line)
 """Plain words for every check name, in one place: a short label and one line a business owner
 understands. The review card shows these; the raw check name stays available, small, beside them.

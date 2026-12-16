@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """What was killed, rejected or stopped, and why. One list over three records:
 
 - ideas a named approver killed here, with their reason;

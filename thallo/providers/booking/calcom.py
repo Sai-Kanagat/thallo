@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Cal.com (booking, hosted, read only). The public booking page is https://cal.com/{username}/{event_slug}.
 
 Slots, from cal.com/docs/api-reference/v2/slots (read 19 Nov 2026; fixtures hand-written):

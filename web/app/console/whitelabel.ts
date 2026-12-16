@@ -1,3 +1,4 @@
+// Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 export type Memo = {
   period: string;
   sections: { title: string; lines: string[] }[];

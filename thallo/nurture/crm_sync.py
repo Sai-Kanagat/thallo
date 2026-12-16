@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """One-way CRM sync (module 17) and the CSV floor.
 
 CRM data is personal data. The projection is a fixed allowlist, computed per person:

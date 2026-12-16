@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Claim lifecycle: candidate, human verification, expiry and change.
 
 Pure functions over the contract `Claim` row. Each returns a new row plus the event to write in

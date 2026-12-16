@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Units and currencies a claim may carry. A unit outside these tables is refused when the claim
 is created, so no free text ever reaches the page through a unit (for example "EUR best")."""
 from __future__ import annotations

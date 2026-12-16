@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Rows for migration 0037. `tx` is a store `TenantRepo` (one tenant transaction, row-level security).
 
 All four tables are append-only for the app role: a new draft or a new decision is a new row."""

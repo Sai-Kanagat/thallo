@@ -1,0 +1,35 @@
+Bundled Third-Party Fonts
+==========================
+
+Arimo
+- Copyright: 2026 The Arimo Project Authors (https://github.com/googlefonts/arimo)
+- License: SIL Open Font License 1.1
+- Font files:
+  - brand_templates/demo/fonts/Arimo.ttf
+- OFL license file: brand_templates/demo/fonts/OFL-Arimo.txt
+
+Gelasio
+- Copyright: 2022 The Gelasio Project Authors (https://github.com/SorkinType/Gelasio)
+- License: SIL Open Font License 1.1
+- Font files:
+  - brand_templates/demo/fonts/Gelasio.ttf
+- OFL license file: brand_templates/demo/fonts/OFL-Gelasio.txt
+
+Noto Sans Tamil
+- Copyright: 2022 The Noto Project Authors (https://github.com/notofonts/tamil)
+- License: SIL Open Font License 1.1
+- Font files:
+  - brand_templates/demo/fonts/NotoSansTamil.ttf
+- OFL license file: brand_templates/demo/fonts/OFL-NotoSansTamil.txt
+
+Bricolage Grotesque
+- Copyright: 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+- License: SIL Open Font License 1.1
+- Font files:
+  - demo_brands/sai/fonts/BricolageGrotesque-Bold.ttf
+  - demo_brands/sai/fonts/BricolageGrotesque-Regular.ttf
+  - web/public/fonts/BricolageGrotesque-Bold.ttf
+  - web/public/fonts/BricolageGrotesque-Regular.ttf
+- OFL license files:
+  - demo_brands/sai/fonts/BricolageGrotesque-OFL.txt
+  - web/public/fonts/BricolageGrotesque-OFL.txt

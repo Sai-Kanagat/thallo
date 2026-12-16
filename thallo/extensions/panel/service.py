@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Buyer panel (WP-32): rank pieces of one brief before they go live, seal the ranking, score it later.
 
 Rules this module holds, whatever the caller does:

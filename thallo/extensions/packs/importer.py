@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Import a signed claim pack into one tenant, and verify an imported claim.
 
 Import never trusts the file beyond its signature: it checks the signature against keys the

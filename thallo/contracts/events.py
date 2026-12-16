@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Event names and payloads.
 
 Events record what happened. They are written to event_log (the outbox) in the same

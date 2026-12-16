@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Template video: brand HTML frames rendered by headless Chromium, joined into an MP4 by ffmpeg.
 
 The HyperFrames pattern in our own code: every frame is a brand template (default the

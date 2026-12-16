@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Human-reviewed quotes built only from currently verified price claims.
 
 This module records an approval and a manually entered payment reference. It never sends a quote,

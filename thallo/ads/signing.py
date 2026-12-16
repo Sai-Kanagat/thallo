@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Signing a spend proposal, and proving the signature again at the moment money would move.
 
 The signature is an Approval (SPEND_PROPOSAL) bound to a hash of every number, the campaign's

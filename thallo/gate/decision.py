@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The publish-time decision (WP-04). The last check before any variant goes out.
 
 `decide` is pure: given a content snapshot (media bytes already hashed), the approval with its

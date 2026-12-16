@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The trust ladder as plain rules (BUILD_PLAN 2.8). No storage, no clock: counts in, answers out.
 
 Autonomy is tracked per tenant and task type. Unlocking is never automatic: `eligibility` says

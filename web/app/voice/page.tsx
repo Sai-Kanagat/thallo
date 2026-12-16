@@ -1,3 +1,4 @@
+// Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 "use client";
 
 // Source capture: the week's three questions, answered by voice or typed, the optional long

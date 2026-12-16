@@ -1,3 +1,4 @@
+// Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 // Shapes the API returns. Every string in them is untrusted (copy, lead text, brand text):
 // React escapes it on render and nothing here is ever rendered as HTML.
 

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """One normalised metric store, keyed by brand, channel, item and day offset."""
 from __future__ import annotations
 

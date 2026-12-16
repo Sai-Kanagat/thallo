@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Turning a file into a `media` row: client uploads and provider results (WP-11).
 
 Every path in here takes its provenance from `ingest_provenance(served)` (`thallo/checks/origin.py`):

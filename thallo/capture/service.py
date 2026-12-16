@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Source capture: the week's questions, recorded or typed answers, the long interview, the shot list.
 
 Every function takes one tenant transaction (`tx`: get, list_all, insert, update; the API's

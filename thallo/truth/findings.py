@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """What the compile step reports: one `Finding` per problem, with a kind, a span and a severity."""
 from __future__ import annotations
 

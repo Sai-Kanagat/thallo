@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Manual notifications: no outside notification; a person looks at the review desk."""
 from __future__ import annotations
 

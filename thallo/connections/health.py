@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The daily health check.
 
 For every enabled connection it calls the provider's `health()`. When the connected flag changes

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Mirror a week out to the tenant's calendar connection, one way, through the registry.
 
 The built-in week plan is the calendar of record. The mirror sends only planner-made wording

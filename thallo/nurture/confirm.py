@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Draft approved booking confirmations and reminders through the lead desk choke point.
 
 Template approval is human-only and hash-bound. Each draft reuses the live approval and calls the

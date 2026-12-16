@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The weekly plan: slots with reasons, each tied to a source, a play, a pillar, a stage and the
 one metric it is meant to move, with a sealed forecast where history allows.
 

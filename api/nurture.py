@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Nurture, booking, pipeline and CRM sync API (WP-14). Tenant and person come only from the session.
 
   POST /api/nurture/templates                {name, channel, language, body, slot_sources}   approvers

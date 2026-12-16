@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Nurture sequences (module 16): keeps warm leads moving with wording the owner approved once.
 
 Rules, all plain code:

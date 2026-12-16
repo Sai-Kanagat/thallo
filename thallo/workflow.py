@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The weekly state machine. Call tick() on a schedule; it is safe to repeat.
 
 The original engine. It no longer sends anything: its old publish path (the legacy `Gate` and

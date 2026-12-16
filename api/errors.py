@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Uniform errors. A response says what went wrong in fixed words; it never echoes the request.
 
 FastAPI's default 422 body quotes the submitted input (a pasted key included), so it is replaced:

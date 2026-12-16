@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The connection contract (BUILD_PLAN 2.1b).
 
 The core never calls a vendor. It calls a capability, and the registry (WP-02) picks the

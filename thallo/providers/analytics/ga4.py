@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Google Analytics 4, Data API v1beta runReport (developers.google.com/analytics/devguides/
 reporting/data/v1/rest/v1beta/properties/runReport, read 19 Nov 2026; fixtures are hand-written
 from that page, not captured from a live server).

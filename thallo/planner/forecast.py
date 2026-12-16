@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Interval forecasts, sealed with a naive baseline and scored with the interval score.
 
 The metric. A forecast is for one number per piece that the system can count by itself today:

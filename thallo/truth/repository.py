@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """What the truth library needs from storage. WP-01's store implements these Protocols.
 
 Claims are append-only by version (contracts 2.0.0): rows are unique on (tenant_id, code,

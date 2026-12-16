@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """What an imported row may still authorise. Rule: anything that could later send, spend, post, or be
 treated as signed arrives in a NON-authorising state, or is not restored at all. Historical facts
 (sent, published, won, declined, withdrawn) stay as they were.

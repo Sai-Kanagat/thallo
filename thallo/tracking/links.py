@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Minting tracked links and codes, inside one tenant transaction.
 
 `tx` is anything with `tenant_id`, `insert(row)` and `list_all(model, **where)`: the store's

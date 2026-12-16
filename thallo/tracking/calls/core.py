@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Pure call rules and the guarded handoff to the lead desk."""
 from __future__ import annotations
 

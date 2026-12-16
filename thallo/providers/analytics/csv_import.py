@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """CSV import: the floor above manual. A person uploads a CSV; the intake stages its bytes under a
 ref, and the request names that ref in `refs`.
 

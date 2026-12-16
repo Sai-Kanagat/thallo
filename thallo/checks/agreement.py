@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Graders are graded (BUILD_PLAN 2.7, last point). Pure code; time comes from a `Clock`.
 
 Once a week, for each grader, every variant the reviewer judged in the window is one item:

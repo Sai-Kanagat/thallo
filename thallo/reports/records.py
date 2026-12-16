@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The one table this package adds (migration 0045): `report_receipt`.
 
 A receipt is one figure a person may show the public. It carries five plain fields and nothing

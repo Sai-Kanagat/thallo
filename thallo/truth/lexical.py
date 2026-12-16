@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The LEXICAL layer of the compile step: best effort, tuned for precision.
 
 It catches number words, superlatives, comparisons, universal claims and protected names from

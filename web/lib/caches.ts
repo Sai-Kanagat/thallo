@@ -1,3 +1,4 @@
+// Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 // Empty every cache this origin holds, best effort, never blocking. Called alongside sign-out and
 // tenant switch: the page deletes every cache itself, and tells the worker too if one is
 // registered (getRegistration, never `ready`, which waits forever when there is no worker).

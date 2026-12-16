@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The week plan over `plan_slot`: seven days of slots by channel, and kill or move.
 
 Every change goes through the PLAN_SLOT state machine. Kill is legal from OPEN or MISSED. Move

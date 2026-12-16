@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Which check results count, and what they say (lead rulings, contracts 2.5.0).
 
 A `check_result` row is bound to the content it checked by `content_sha256`, the variant's leaf

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Proof, referral and customer voice (module 29).
 
 Works on one tenant transaction (`get`, `list_all`, `insert`, `update`), like the lead desk.

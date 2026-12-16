@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Typed row models: one class per table. db/migrations/0001_core.sql is generated from these.
 
 Conventions

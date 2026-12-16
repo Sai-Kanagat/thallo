@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Postgres persistence for an Engine's durable state: same save/load contract as the
 SQLite Store, one set of rows per tenant, every statement behind row-level security.
 

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Postgres access with per-tenant row-level security (WP-01).
 
     db = Database(app_url, clock)             # app_url connects as the cortex_app role

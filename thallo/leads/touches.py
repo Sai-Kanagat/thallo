@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """What the lead desk needs from tracking (WP-12, built in parallel): a feed of first touches.
 
 WP-12 owns links, reference codes and the touch table's writers. Until it merges, the desk takes

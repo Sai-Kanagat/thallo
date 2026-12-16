@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """One query cluster to one answer-first page draft that waits for the gate and a named human.
 
     outcome = draft_page(writer=RegistryWriter(registry, tenant.id, language), inputs=PageInputs(...))

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """What the gate reads, and the one loader that both approval and publish use (WP-04).
 
 WP-01 implements `GateRepository` over Postgres. Every call is tenant-scoped, but the gate

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Check a play against the tenant's region policy before it is saved (module 39's guard).
 
 `region_policy.rules` is filled from a lawyer's answers. No other package reads it yet, so this

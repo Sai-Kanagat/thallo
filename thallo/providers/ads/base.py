@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Shared by the Meta, Google Ads and LinkedIn ads providers.
 
 Live only with the operator's `THALLO_ADS_LIVE=1` in the environment (never a setting) and a token in

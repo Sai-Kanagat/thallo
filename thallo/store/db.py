@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Tenant-scoped Postgres access.
 
 `Database.tenant(tenant_id)` is the only way application code gets a connection. It opens

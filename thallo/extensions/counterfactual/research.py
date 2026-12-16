@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Where evidence comes from: a person (manual floor) or the research connection (mock, or a provider later).
 
 Both return raw items. Neither is trusted: the service screens every item again against the cut-off.

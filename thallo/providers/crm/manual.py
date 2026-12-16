@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Manual crm: the built-in lead desk is the CRM; a person moves records by CSV."""
 from __future__ import annotations
 

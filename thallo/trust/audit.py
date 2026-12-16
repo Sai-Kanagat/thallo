@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The audit log: append-only and hash-chained per tenant (WP-04).
 
 Each entry hashes its own fields plus the previous entry's hash, so `verify_chain` detects an

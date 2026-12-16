@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Our own logs: counts per day from this tenant's `touch` table (WP-12), read through the reader
 the intake stages (thallo/signals/touches.py). No outside call.
 

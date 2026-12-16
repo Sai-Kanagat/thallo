@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Manual calendar: the built-in week plan is the calendar, so nothing is mirrored out."""
 from __future__ import annotations
 

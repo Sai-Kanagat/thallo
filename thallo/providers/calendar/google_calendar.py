@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Google Calendar mirror: writes only to ONE secondary calendar made for Thallo.
 
 API, Calendar v3 (developers.google.com/calendar/api/v3/reference, as known on 20 Nov 2026; the

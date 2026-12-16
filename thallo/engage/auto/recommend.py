@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Create disclosed reply drafts only when tenant/channel trust has been earned.
 
 This is a recommendation policy, not a sender. Every result remains subject to the existing

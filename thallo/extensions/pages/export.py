@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Export an approved page as files (the manual floor for a CMS connection).
 
 Exporting is a send: it runs only on a `GateDecision` from `gate.check_publish` that allows this

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The gate's `GateRepository` over Postgres (WP-01 follow-up to WP-04).
 
 One instance wraps one tenant transaction (`Database.tenant`), so everything `check_publish` or

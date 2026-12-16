@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Plain rules for what counts as public, dated evidence. No model, no clock, no network.
 
 An item is kept only when all of these hold. They are checked here, whatever the provider was told:

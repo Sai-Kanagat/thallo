@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The slop catalogue: banned constructions per language (BUILD_PLAN 2.7, "Copy: source it, then
 strip it"). Applied to every candidate before selection; a hit counts against the candidate.
 

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Subscribers and the issue's one send path (WP-29, BUILD_PLAN module 31).
 
 `subscribe` records an opt-in for one exact email address through the lead desk's consent

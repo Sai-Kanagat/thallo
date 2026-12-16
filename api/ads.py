@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The ads desk and money screen (WP-22).
 
 Signed-in people only (see api.access). Signing, applying, confirming, new campaigns and ads, consent

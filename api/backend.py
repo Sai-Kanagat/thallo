@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Where the API reads and writes: one tenant transaction per request.
 
 `with backend.tenant(tenant_id) as tx:` gives `tx.gate` (the gate's `GateRepository`), `tx.audit`

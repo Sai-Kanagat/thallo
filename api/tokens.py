@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """API token management (WP-24). A person in a live browser session only; a token never manages tokens.
 
   GET  /api/tokens                    founder, operator: this tenant's tokens (never the token itself)

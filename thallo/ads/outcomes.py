@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Offline outcomes back to the ad platforms. A person starts every upload and sees the list first.
 
 Who is included, all of it required: the client's region policy says `{"ad_outcomes": {"allowed": true}}`;

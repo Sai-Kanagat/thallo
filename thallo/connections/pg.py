@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Postgres implementations of the connection stores (needs the `db` extra).
 
 Every call runs in `Database.tenant(...)`: one transaction, the tenant set, row-level security

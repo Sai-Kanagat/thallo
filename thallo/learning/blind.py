@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Blind comparison (QUALITY_BAR 8). Thallo pieces beside human-agency pieces for the same briefs,
 scored by people who do not know which is which. Time from a Clock.
 

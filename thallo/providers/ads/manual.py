@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Manual ads: a person makes the change on the platform and follows a checklist. No spend moves from here."""
 from __future__ import annotations
 

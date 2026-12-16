@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Quote routes. Approval is human-only; no route sends a quote or charges a payment method.
 
   POST /api/quotes                    draft from verified price claim ids and quantities

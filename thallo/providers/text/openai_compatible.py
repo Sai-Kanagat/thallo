@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Any endpoint that speaks the OpenAI Chat Completions shape (OpenAI itself, Mistral, Groq,
 OpenRouter, Together and similar), over plain HTTPS (no SDK is a dependency).
 

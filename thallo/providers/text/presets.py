@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Known vendors for the openai_compatible provider, so a connection can name one instead of
 typing a base_url.
 

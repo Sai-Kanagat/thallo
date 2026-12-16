@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Shared machinery for the HTTP transcription providers (local and hosted).
 
 Both speak the OpenAI-compatible transcription shape, which a hosted vendor and the common local

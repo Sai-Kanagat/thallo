@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """A rule's life: proposed, accepted by a person, promoted after the transfer test, expired when
 unused for 90 days (BUILD_PLAN 2.7, module 20). Pure code; time from a Clock.
 

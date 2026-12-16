@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The lead desk service (BUILD_PLAN 2.6 lead journey, module 15).
 
 Works on a tenant transaction with `get`, `list_all`, `insert`, `update` (the API's TenantTx, or

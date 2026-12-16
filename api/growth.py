@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The growth model form and the play library editor (WP-15).
 
   GET  /api/growth                 the active growth model, the plays, the policy check per play

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The original engine's approval seal (`content_hash` on its passports). Its publish check, the
 legacy `Gate`, was removed in WP-08: the only way out is `thallo.publish`, which calls
 `gate.check_publish`."""

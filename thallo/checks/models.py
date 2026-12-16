@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The judgment layers: text graders, the vision grader and the cross-family second reader.
 
 They can only FLAG. A grader never passes a fact (its rows are layer GRADER or SECOND_READER, which

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Per-language word lists, number parsers and character rules for the compile step.
 
 Two kinds of rule live here, used by two layers (see `truth/README.md`):

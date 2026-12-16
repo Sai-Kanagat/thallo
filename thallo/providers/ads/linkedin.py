@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """LinkedIn Marketing API. Shapes from memory, unverified (see base.py).
   POST /rest/adAccounts/{account}/adCampaigns/{id}   partial update: dailyBudget (signed) or status PAUSED
   GET  /rest/adAnalytics                             spend per day in the account currency

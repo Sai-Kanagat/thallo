@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Link and touch tracking (WP-12, BUILD_PLAN module 14 and 2.6).
 
 Ties every click, chat, call, form and walk-in back to the variant or ad that caused it, with

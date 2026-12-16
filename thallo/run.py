@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """One pass over a brand's calendar: python -m thallo.run brand.json [state.db]
 
 Nothing leaves from here: the engine schedules and measures, and sending goes through

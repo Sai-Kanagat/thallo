@@ -1,3 +1,4 @@
+// Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 // Shapes the growth API sends (api/growth.py). Kept beside the page so WP-15 owns them.
 
 export type Stage = {

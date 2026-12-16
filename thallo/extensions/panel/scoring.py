@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Plain arithmetic for scoring a ranking and for the panel's vote. No model, no clock.
 
 Error. The normalised Spearman footrule between a ranking (best first) and what happened: the

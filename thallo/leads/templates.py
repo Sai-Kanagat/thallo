@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The acknowledgement template: approved once by hash, slots filled only from the lead's own words.
 
 - `template_hash` covers kind, channel, language, body and slot sources. Any change is a new hash,

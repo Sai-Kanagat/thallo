@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Edit diffs, classified (BUILD_PLAN 2.7, "Edits become typed rules"). Pure code.
 
 A diff between a draft and the human's final is one of: fact fix, typo, cut, word swap, structure

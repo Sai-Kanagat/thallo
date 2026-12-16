@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The monthly "stop doing" memo. Plain code writes it; no model, no new numbers.
 
 A recommendation needs all of: two months of measured pieces, a decision proposal for this month

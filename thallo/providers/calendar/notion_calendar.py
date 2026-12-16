@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Notion mirror: upserts one page per slot into ONE database shared with the integration.
 
 API (developers.notion.com/reference, version 2022-06-28, as known on 20 Nov 2026; fixtures are

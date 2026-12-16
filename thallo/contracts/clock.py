@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Time. Every component takes a Clock. Nothing calls datetime.now() directly.
 
 All times are timezone-aware UTC. A naive datetime is a bug and is refused.

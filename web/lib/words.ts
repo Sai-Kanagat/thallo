@@ -1,3 +1,4 @@
+// Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 // Plain words for values the API sends as codes. Check names get their words from the API
 // (api/check_labels.py); this only covers an older API that sends none.
 

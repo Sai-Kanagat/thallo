@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Search and answer-engine pages (WP-27, BUILD_PLAN module 28).
 
     queries.py   Search Console export in, real query clusters with no page out (plain code)

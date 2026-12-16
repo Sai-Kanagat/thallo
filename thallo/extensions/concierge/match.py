@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Deterministic reading of a visitor's text. No model. The text is untrusted data: it is compared
 with approved phrasings and never interpreted, stored or echoed.
 

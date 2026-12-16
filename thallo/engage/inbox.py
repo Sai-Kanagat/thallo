@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The engagement inbox (BUILD_PLAN module 13): comments and messages brought to a person with a
 suggested reply. A person sends, in the platform, by copying the suggestion or opening the item.
 

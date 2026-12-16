@@ -1,3 +1,4 @@
+// Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 // Shapes the lead desk API returns (api/leads.py). Local to this screen.
 
 export type LeadClock = {

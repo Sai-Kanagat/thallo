@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Consent for an identifiable person in media (WP-04). Used by both approval and publish.
 
 A media row with a consent_id needs that consent to be present, already given, not withdrawn, and to

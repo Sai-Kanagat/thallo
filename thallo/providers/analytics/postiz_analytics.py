@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Scheduler analytics: Postiz platform analytics (docs.postiz.com/public-api/analytics/platform,
 read 19 Nov 2026; fixtures are hand-written from that page, not captured from a live server).
 

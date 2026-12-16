@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The panel through a text connection. The instructions are one constant string; every option and
 buyer note travels in `untrusted_data`, quoted, never placed in the instructions.
 

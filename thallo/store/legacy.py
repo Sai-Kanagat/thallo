@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """SQLite persistence for an Engine's durable state, so passes in separate processes agree.
 
 Legacy: kept so existing imports and tests work unchanged. The Postgres equivalent is

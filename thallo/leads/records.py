@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The lead desk's own tables (migration 0027). See the migration for what each row means."""
 from __future__ import annotations
 

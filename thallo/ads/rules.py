@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Money rules (BUILD_PLAN 2.6). Plain arithmetic on Decimals, no database, no clock."""
 from __future__ import annotations
 

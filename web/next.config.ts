@@ -1,3 +1,4 @@
+// Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 import type { NextConfig } from "next";
 
 // The browser only ever talks to this origin. /api is forwarded server side to the FastAPI app,

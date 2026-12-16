@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Code checks on the outgoing text (layer CODE, no model): slop, sameness, length per channel, and
 the PII and prompt-injection screen. Each returns `Finding`s; the stack turns them into rows.
 

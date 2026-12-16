@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The one table this package adds (migration 0024). Contracts stay with the lead; this row model
 lives here and is not part of `thallo.contracts`."""
 from __future__ import annotations

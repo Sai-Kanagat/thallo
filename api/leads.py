@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The lead desk screen's API (WP-13). Every route goes through `member`; the tenant and the acting
 person come only from the session. Sending needs a verified live session: the desk calls
 `require_human` with the API's session verifier.

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The simulation label. It is a constant and a base type, so no demo output can omit it."""
 from __future__ import annotations
 

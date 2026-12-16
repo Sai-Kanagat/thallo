@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Hosted speech to text over the OpenAI-compatible transcription API (OpenAI, Groq and others
 that copy its shape). The audio goes to a third party: `sends_externally` is true, and the
 connections screen says so before anyone turns it on.

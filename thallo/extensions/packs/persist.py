@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Write a pack import in one transaction, and read what this tenant imported.
 
 `tx` is a store `TenantRepo` (one tenant transaction; row-level security applies)."""

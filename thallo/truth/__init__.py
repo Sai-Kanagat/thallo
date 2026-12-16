@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Truth library (WP-03): typed claims with proof and expiry, slot filling per language, and the
 compile step that keeps numbers, superlatives, comparisons and names out of model-typed copy.
 

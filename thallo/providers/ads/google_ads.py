@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Google Ads API. Shapes from memory, unverified (see base.py).
 The vault holds one JSON secret: {"access_token": "...", "developer_token": "..."}.
   POST customers/{id}/googleAds:search            spend per day, and the campaign's own budget

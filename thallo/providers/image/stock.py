@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Stock photos from Pexels, with the licence recorded on every file.
 
 A search for the request's prompt (the query), one photo, downloaded and stored in the tenant's

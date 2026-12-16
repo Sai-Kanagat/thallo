@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The one public route of WP-12: `GET /r/{slug}`, the tracked link redirector.
 
 Mount the API (or a proxy to this path) so that THALLO_REDIRECT_PREFIXES is `https://<host>/r/`:

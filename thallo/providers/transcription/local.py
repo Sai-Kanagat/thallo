@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Speech to text on this machine: a loopback server speaking the OpenAI-compatible shape
 (speaches / faster-whisper-server, or whisper.cpp's server started with
 `--inference-path /v1/audio/transcriptions`).

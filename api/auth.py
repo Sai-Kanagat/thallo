@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Login by identity (email) with a one-time code, then a tenant switch across the identity's
 memberships. No passwords.
 

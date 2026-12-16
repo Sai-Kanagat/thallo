@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Booking (module 16): offer slots or a link, and record a booked conversation.
 
 A booked conversation, per play (`booked_definition` in docs/plays/plays_draft.json), is a meeting of

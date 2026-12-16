@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Search queries in, real query clusters with no page out. Plain code, no model.
 
 Input is the Search Console performance export (Queries, or Queries with Pages), uploaded by a

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Technical checks on a client photo (quality bar 3): resolution, blur, exposure, crop inside the
 safe zone. Code, no model. Layer CODE, every row keyed on the photo's bytes hash.
 

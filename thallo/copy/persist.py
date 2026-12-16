@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Write a copy outcome in one transaction: asset, bundle, variant, its claim links, its check
 results and the cost ledger rows. Cost rows are written even when no asset was made (a stopped
 run still spent).

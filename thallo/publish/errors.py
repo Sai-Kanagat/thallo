@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """What a publishing provider raises from `run()`, so the publisher knows whether anything left.
 
 The publisher treats every other exception from a send as `OutcomeUnknown`: when in doubt it

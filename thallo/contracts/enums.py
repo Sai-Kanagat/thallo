@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Every closed vocabulary in the system.
 
 Adding a value is an additive change any package may request from the lead.

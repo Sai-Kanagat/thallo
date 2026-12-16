@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Connections: the registry, the vault and the health check (WP-02).
 
     providers = ProviderRegistry.with_discovered()

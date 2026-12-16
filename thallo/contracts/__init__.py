@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Frozen contracts for Cortex Operator (WP-00).
 
 Only the lead changes these files. See docs/contracts.md for the change rule.

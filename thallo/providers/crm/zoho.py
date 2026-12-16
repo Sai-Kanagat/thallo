@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Zoho CRM v8 contact creation and update through an injected fixture transport."""
 from __future__ import annotations
 

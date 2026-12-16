@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The growth model: how this business gets customers, with numbers, and which bottleneck to test.
 
 Module 2's guard: every rate is tagged guessed or measured. Whatever the owner types is GUESSED;

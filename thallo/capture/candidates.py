@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Numbers in a transcript become claim CANDIDATES, never verified claims.
 
 Plain code, no model. A candidate is not usable in copy until a person verifies it through the

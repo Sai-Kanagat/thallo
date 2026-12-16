@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Shared machinery for the HTTP media providers: generated images and video, and stock photos.
 
 No `register()` here: discovery skips this module. What it holds:

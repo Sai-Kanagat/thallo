@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Audit that every table is behind row-level security. Usable from any package's tests.
 
     problems = audit_rls(conn)   # [] when every public table is protected

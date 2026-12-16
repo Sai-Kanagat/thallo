@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """The check stack (WP-07, BUILD_PLAN 2.7 and module 10, quality bar 2 to 4).
 
     outcome = run_stack(piece, ctx, repair=repairer)

@@ -1,3 +1,4 @@
+# Thallo - Copyright (C) 2026 Sai Prathyaksh Kanagat. Licensed under AGPL-3.0-or-later. See LICENSE.
 """Reviewer canaries (BUILD_PLAN 2.8): from L2 on, about one item in twenty is a planted flaw.
 
 A canary is a copy of a real variant with one flaw (a number swapped for a wrong one, a banned
