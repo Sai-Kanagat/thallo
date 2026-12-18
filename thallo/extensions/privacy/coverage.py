@@ -36,7 +36,6 @@ from thallo.extensions.concierge.records import ConciergeHandover, HandoverState
 from thallo.extensions.newsletter.records import NewsletterDelivery, NewsletterSubscriber
 from thallo.extensions.privacy.records import SubjectKind
 from thallo.extensions.proof.records import BuyerNote, ProofGrant, ProofMaterial, ProofPiece
-from thallo.leads.desk import norm_email, norm_phone
 from thallo.leads.records import ConsentRecipient, ContactCandidate, LeadMessageSend, SendState
 from thallo.nurture.records import EnrolmentState, NurtureEnrolment
 
@@ -88,27 +87,35 @@ class Scope:
         return [r for r in self.tx.list_all(model) if getattr(r, attr) in ids] if ids else []
 
 
-_EMAIL_TOKEN = re.compile(r"[^\s@<>\"',;:()\[\]]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,24}")
-_PHONE_TOKEN = re.compile(r"\+?\d[\d\s().-]{4,}\d")
+_EMAIL_CHARS = r"A-Za-z0-9._%+-"
 NATIONAL_MIN = 9  # a number written without its country code still names one line from this many digits
+_SEP = r"[\s().-]?"
+
+
+def _digits(digits: str) -> str:
+    """The digits in order, each optionally followed by one separator, as people write numbers."""
+    return _SEP.join(re.escape(d) for d in digits)
 
 
 def mentions(text: str | None, kind: SubjectKind | None, value: str | None) -> bool:
-    """Does free text hold the identifier as a whole token? Each email address or phone number in the text
-    is normalised and compared for equality, so erasing bo@x.it never touches jumbo@x.it. A phone number
-    written without its country code matches when its digits are the end of the subject's number."""
+    """Does free text hold the identifier, bounded so it is not part of a longer one? An email address must
+    not continue into more address characters on either side, so erasing bo@x.it never touches jumbo@x.it,
+    but `<bo@x.it>`, `mailto:bo@x.it` or `?to=bo@x.it` still match. A phone number matches with or without its
+    `+` or `00` prefix, with any separators, and as a national number (its last digits, at least
+    NATIONAL_MIN of them), never inside a longer run of digits. Tokenising first is avoided: a greedy token
+    can swallow a neighbour and miss a real occurrence, which would leave personal data behind."""
     if not text or kind is None or not value:
         return False
     if kind is SubjectKind.EMAIL:
-        return any(norm_email(t) == value for t in _EMAIL_TOKEN.findall(text))
+        pattern = rf"(?<![{_EMAIL_CHARS}]){re.escape(value)}(?![A-Za-z0-9-]|\.[A-Za-z0-9])"
+        return re.search(pattern, text, flags=re.IGNORECASE) is not None
     want = value.lstrip("+")
-    for t in _PHONE_TOKEN.findall(text):
-        got = norm_phone(t)
-        if got is None:
-            continue
-        digits = got.lstrip("+")
-        if got == value or (not t.lstrip().startswith(("+", "00")) and len(digits) >= NATIONAL_MIN
-                            and want.endswith(digits)):
+    full = rf"(?<![\d+])(?:\+|00)?{_SEP}{_digits(want)}(?![\d])"
+    if re.search(full, text):
+        return True
+    for k in range(NATIONAL_MIN, len(want)):
+        national = rf"(?<![\d+])(?<![\d+][\s().-]){_digits(want[-k:])}(?![\d])"
+        if re.search(national, text):
             return True
     return False
 

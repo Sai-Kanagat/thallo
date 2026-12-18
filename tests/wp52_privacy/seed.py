@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass, field
 
 from thallo.ads.records import AdConsent
@@ -113,7 +114,7 @@ def seed(tx, clock, tenant_id, user_id, *, email=EMAIL, phone=PHONE, name="Ada L
             person_id=person.id,
             consent_id=consent.id,
             recipient=email.casefold(),
-            token=SHA.replace("a", "b"),
+            token=hashlib.sha256(email.casefold().encode()).hexdigest(),
             **base,
         )
     )

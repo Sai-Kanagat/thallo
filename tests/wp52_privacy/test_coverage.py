@@ -94,3 +94,17 @@ def test_mentions_matches_whole_identifiers_only():
     assert not mentions("call +39 333 123 45678", K.PHONE, "+393331234567")
     assert not mentions("order 12 and 3331234567 9", K.PHONE, "+3933312345")
     assert not mentions("room 4567", K.PHONE, "+393331234567")
+
+
+def test_mentions_finds_wrapped_and_adjacent_occurrences():
+    from thallo.extensions.privacy.coverage import mentions
+    from thallo.extensions.privacy.records import SubjectKind as K
+
+    for text in ("mailto:bo@x.it", "<bo@x.it>", "`bo@x.it`", "[me](mailto:bo@x.it)", "?to=bo@x.it&x=1",
+                 "(bo@x.it).", "BO@X.IT"):
+        assert mentions(text, K.EMAIL, "bo@x.it"), text
+    assert not mentions("bo@x.it.evil.com", K.EMAIL, "bo@x.it")
+    assert mentions("ring 3331234567/0612345678", K.PHONE, "+393331234567")
+    assert mentions("tel:0039 333 1234567", K.PHONE, "+393331234567")
+    assert not mentions("+44 333 1234567", K.PHONE, "+393331234567")
+    assert not mentions("13331234567", K.PHONE, "+393331234567")
