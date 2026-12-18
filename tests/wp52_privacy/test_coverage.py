@@ -118,6 +118,7 @@ def test_mentions_handles_separator_runs_prefixes_and_folding():
     assert mentions("(+39) 333.123.4567", K.PHONE, "+393331234567")
     assert not mentions("+44 (333) 1234567", K.PHONE, "+393331234567")
     assert not mentions("+44 - 333 1234567", K.PHONE, "+393331234567")
-    assert not mentions("x!bo@x.it", K.EMAIL, "bo@x.it")
-    assert not mentions("a&bo@x.it", K.EMAIL, "bo@x.it")
+    for text in ("'bo@x.it'", "/bo@x.it", "['bo@x.it']", "x!bo@x.it"):
+        assert mentions(text, K.EMAIL, "bo@x.it"), text
+    assert not mentions("a.bo@x.it", K.EMAIL, "bo@x.it")
     assert mentions("Bo@X.It wrote", K.EMAIL, "bo@x.it")

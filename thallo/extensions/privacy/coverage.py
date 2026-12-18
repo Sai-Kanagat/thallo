@@ -87,10 +87,11 @@ class Scope:
         return [r for r in self.tx.list_all(model) if getattr(r, attr) in ids] if ids else []
 
 
-# Characters that may stand directly before an address's local part (RFC 5322 atext, plus dot). '=' is left
-# out on purpose: it is the delimiter in `?to=bo@x.it`, and a backtick wraps code in markdown. Real addresses
-# that start with either are rare.
-_LOCAL_BEFORE = r"A-Za-z0-9.!#$%&'*+/?^_{|}~-"
+# Characters that make a match part of a longer local part: the ones real addresses use (letters, digits,
+# `._%+-`). Rarer RFC 5322 characters such as `!`, `/`, `'` or a backtick count as delimiters, so a quoted,
+# slashed or code-wrapped address is still found. The choice errs towards finding a mention: on an erasure
+# request, leaving personal data behind is the worse mistake, and the approver sees the counts first.
+_LOCAL_BEFORE = r"A-Za-z0-9._%+-"
 NATIONAL_MIN = 9  # a number written without its country code still names one line from this many digits
 _SEP = r"[\s().\-/]{0,3}"  # how people separate digits: spaces, dots, dashes, slashes, brackets
 _SEP_CHARS = " \t\n\r\f\v().-/"
