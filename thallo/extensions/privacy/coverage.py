@@ -87,36 +87,43 @@ class Scope:
         return [r for r in self.tx.list_all(model) if getattr(r, attr) in ids] if ids else []
 
 
-_EMAIL_CHARS = r"A-Za-z0-9._%+-"
+# Characters that may stand directly before an address's local part (RFC 5322 atext, plus dot). '=' is left
+# out on purpose: it is the delimiter in `?to=bo@x.it`, and a backtick wraps code in markdown. Real addresses
+# that start with either are rare.
+_LOCAL_BEFORE = r"A-Za-z0-9.!#$%&'*+/?^_{|}~-"
 NATIONAL_MIN = 9  # a number written without its country code still names one line from this many digits
-_SEP = r"[\s().-]?"
+_SEP = r"[\s().\-/]{0,3}"  # how people separate digits: spaces, dots, dashes, slashes, brackets
+_SEP_CHARS = " \t\n\r\f\v().-/"
 
 
 def _digits(digits: str) -> str:
-    """The digits in order, each optionally followed by one separator, as people write numbers."""
+    """The digits in order, with up to three separator characters between any two."""
     return _SEP.join(re.escape(d) for d in digits)
 
 
 def mentions(text: str | None, kind: SubjectKind | None, value: str | None) -> bool:
-    """Does free text hold the identifier, bounded so it is not part of a longer one? An email address must
-    not continue into more address characters on either side, so erasing bo@x.it never touches jumbo@x.it,
-    but `<bo@x.it>`, `mailto:bo@x.it` or `?to=bo@x.it` still match. A phone number matches with or without its
-    `+` or `00` prefix, with any separators, and as a national number (its last digits, at least
-    NATIONAL_MIN of them), never inside a longer run of digits. Tokenising first is avoided: a greedy token
-    can swallow a neighbour and miss a real occurrence, which would leave personal data behind."""
+    """Does free text hold the identifier, bounded so it is not part of a longer one?
+
+    Email: the text is casefolded like the stored value, then the address must not continue into address
+    characters on either side, so erasing bo@x.it never touches jumbo@x.it or bo@x.it.evil.com, while
+    `<bo@x.it>`, `mailto:bo@x.it` and `?to=bo@x.it` still match.
+    Phone: the full number with or without `+`/`00`, any common separators; or the national number (its last
+    NATIONAL_MIN or more digits) when what stands before it, separators skipped, is not a digit or `+`, so a
+    different country code never matches. No tokenising first: a greedy token can swallow a neighbour and
+    miss a real occurrence, which would leave personal data behind."""
     if not text or kind is None or not value:
         return False
     if kind is SubjectKind.EMAIL:
-        pattern = rf"(?<![{_EMAIL_CHARS}]){re.escape(value)}(?![A-Za-z0-9-]|\.[A-Za-z0-9])"
-        return re.search(pattern, text, flags=re.IGNORECASE) is not None
+        pattern = rf"(?<![{_LOCAL_BEFORE}]){re.escape(value.casefold())}(?![a-z0-9-]|\.[a-z0-9])"
+        return re.search(pattern, text.casefold()) is not None
     want = value.lstrip("+")
-    full = rf"(?<![\d+])(?:\+|00)?{_SEP}{_digits(want)}(?![\d])"
-    if re.search(full, text):
+    if re.search(rf"(?<![\d+])(?:\+|00)?{_SEP}{_digits(want)}(?!\d)", text):
         return True
     for k in range(NATIONAL_MIN, len(want)):
-        national = rf"(?<![\d+])(?<![\d+][\s().-]){_digits(want[-k:])}(?![\d])"
-        if re.search(national, text):
-            return True
+        for m in re.finditer(rf"(?<!\d){_digits(want[-k:])}(?!\d)", text):
+            before = text[:m.start()].rstrip(_SEP_CHARS)
+            if not before or not (before[-1].isdigit() or before[-1] == "+"):
+                return True
     return False
 
 
