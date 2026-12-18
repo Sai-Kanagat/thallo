@@ -65,7 +65,10 @@ def test_record_transcribe_and_candidates(world):
         claims = [x for x in tx.list_all(Claim) if x.source_id == src.id]
     assert src.untrusted and consent.scope is ConsentScope.VOICE and media.consent_id == consent.id
     assert media.has_voice_track and "session ref" in consent.evidence
-    assert claims and all(x.state is ClaimState.CANDIDATE for x in claims)
+    # The mock transcript ends in random hex, so it sometimes holds digits that become candidates; the typed
+    # correction then rejects those. What must hold: the typed numbers are candidates and nothing is verified.
+    assert {x.value for x in claims if x.state is ClaimState.CANDIDATE} == {"12", "3.5"}
+    assert all(x.state in (ClaimState.CANDIDATE, ClaimState.REJECTED) for x in claims)
     view = _week(c)["questions"][0]["answers"][0]
     assert view["transcript"].startswith("We sold") and len(view["candidates"]) == 2
     # a correction in the same place: the wrong number is rejected, the right one is a candidate
