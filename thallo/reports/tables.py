@@ -38,6 +38,7 @@ EXPORTED: tuple[str, ...] = (
     "billing_rate", "billing_statement", "billing_line",
     "panel_round", "panel_head", "panel_score",
     "counterfactual_run", "counterfactual_evidence",
+    "erasure_request", "erasure_log", "retention_policy",
 )
 
 ARCHIVE_ONLY: dict[str, str] = {
@@ -49,6 +50,11 @@ ARCHIVE_ONLY: dict[str, str] = {
     "billing_statement": "an issued bill of the old client; exported as history, never restored, so it cannot be "
                          "issued again or owed by the restored client",
     "billing_line": "links to approvals, publications and bookings that are voided or not restored; archive only",
+    "erasure_request": "a request about the old client's data subjects; exported as history, never restored: the "
+                       "restored client has different rows and its own salt, so it proves nothing about them",
+    "erasure_log": "proof that the old client's rows were pseudonymised; exported as history, never restored",
+    "retention_policy": "the old client's periods; never restored, because a period is authority to pseudonymise "
+                        "data and the restored client sets its own",
 }
 
 EXCLUDED: dict[str, str] = {

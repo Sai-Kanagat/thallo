@@ -28,6 +28,8 @@ Decision table (table: columns -> decision):
   rule_proposal       accepted, promoted (live rules) -> proposed (a person accepts again); rejected, expired stay
   gbp_decision        whole table archive only (an old approval of a post)
   billing_rate, billing_statement, billing_line   whole tables archive only (a price, a bill, its lines)
+  erasure_request, erasure_log, retention_policy   whole tables archive only (a retention period is authority to
+                      pseudonymise data; an erasure proof is about the old client's rows)
   crm_sync_record     history of what was synced; stays (a sync needs a new run)
   tracked_link        new slug (slugs are public and global), no WhatsApp code
   concierge_setting   enabled -> off, sign-off cleared (a person switches it on again)
@@ -242,6 +244,8 @@ KEPT: dict[str, dict[str, str]] = {
     "signal_pull": {"status": _HIST},
     "report_receipt": {"published_by": "cleared by its rule", "withdrawn_by": "cleared by its rule"},
     "crm_sync_record": {"erased": _HIST},
+    "erasure_log": {"approved_by": "whole table archive only (tables.ARCHIVE_ONLY): proof of a past erasure, "
+                                   "never restored"},
     "concierge_topic": {"approved_by": "record of an old approval; the topic itself is switched off",
                         "approved_at": "record of an old approval; the topic itself is switched off"},
 }
@@ -258,6 +262,10 @@ NO_STATE = {
     "billing_rate": "whole table archive only (tables.ARCHIVE_ONLY): a price the old client agreed is not restored",
     "billing_statement": "whole table archive only: an issued bill is history and is never restored",
     "billing_line": "whole table archive only: its linked records are voided or not restored on import",
+    "erasure_request": "whole table archive only: a past request about the old client's rows, never restored",
+    "erasure_log": "whole table archive only: proof of a past erasure, never restored",
+    "retention_policy": "whole table archive only: a period is authority to pseudonymise, so the restored client sets "
+                        "its own",
     "panel_round": "a sealed ranking and its baseline; history, never an approval or a send",
     "panel_head": "the chain head, written by a database trigger; nothing is sent from it",
     "panel_score": "history of how a ranking did; the panel's vote is worked out from it, never stored",
