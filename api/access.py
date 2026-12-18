@@ -101,6 +101,17 @@ ROUTES: dict[tuple[str, str], tuple[Access, Tool | None]] = {
     ("GET", "/api/billing/preview"): (IA, None),
     ("POST", "/api/billing/rates"): (H, None),
     ("POST", "/api/billing/statements"): (H, None),
+    # privacy operations: personal data leaves or is erased, so a person in the app only. Reads are INTERACTIVE
+    # (no token reaches them); a request, an approval, a retention period and the export are HUMAN.
+    ("POST", "/api/privacy/erasure/preview"): (IA, None),
+    ("GET", "/api/privacy/erasure"): (IA, None),
+    ("GET", "/api/privacy/erasure/log"): (IA, None),
+    ("GET", "/api/privacy/retention"): (IA, None),
+    ("GET", "/api/privacy/processors"): (IA, None),
+    ("POST", "/api/privacy/erasure"): (H, None),
+    ("POST", "/api/privacy/erasure/{request_id}/approve"): (H, None),
+    ("POST", "/api/privacy/retention"): (H, None),
+    ("POST", "/api/privacy/export"): (H, None),
     # sign-in, tokens, console: a person only
     ("GET", "/api/session"): (IA, None),
     ("POST", "/api/auth/request-code"): (IA, None),
