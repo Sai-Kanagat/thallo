@@ -3,6 +3,7 @@ import socket
 import pytest
 
 from tests.wp18_measure.conftest import mem, verifier  # noqa: F401
+from tests.wp24_api.conftest import pg_urls, w, world  # noqa: F401
 
 
 @pytest.fixture(autouse=True)

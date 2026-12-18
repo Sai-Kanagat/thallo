@@ -9,7 +9,7 @@ from api import access
 from api.app import create_app
 from api.context import CSRF_HEADER
 from tests.wp21_reports.conftest import add_lead, tx_of
-from tests.wp24_api.conftest import auth, pg_urls, w, world  # noqa: F401
+from tests.wp24_api.conftest import auth
 
 ADDRESS = "ada.lovelace@example.org"
 NEW_ROUTES = {
@@ -128,6 +128,7 @@ def test_export_is_a_person_only_zip_with_the_archive_only_tables(world):
     manifest = json.loads(z.read("manifest.json"))
     assert {"erasure_request", "erasure_log", "retention_policy"} <= set(manifest["archive_only"])
     assert manifest["tables"]["erasure_log"]["rows"] == 1
-    assert ADDRESS.encode() not in z.read("tables/person.jsonl") and b"Private Person" not in z.read("tables/person.jsonl")
+    people = z.read("tables/person.jsonl")
+    assert ADDRESS.encode() not in people and b"Private Person" not in people
     staff, scsrf = world.login(world.a.staff_email, world.a.tenant.id)
     assert staff.post("/api/privacy/export", headers={CSRF_HEADER: scsrf}).status_code == 403
