@@ -80,3 +80,17 @@ def test_unknown_providers_are_shown_as_unlisted_never_as_safe():
 
     row = connection_processors([C()])[0]
     assert row["listed"] is False and row["processors"] == []
+
+
+def test_mentions_matches_whole_identifiers_only():
+    from thallo.extensions.privacy.coverage import mentions
+    from thallo.extensions.privacy.records import SubjectKind as K
+
+    assert mentions("write to Bo@X.it please", K.EMAIL, "bo@x.it")
+    assert not mentions("write to jumbo@x.it", K.EMAIL, "bo@x.it")
+    assert not mentions("bo@x.italia.com", K.EMAIL, "bo@x.it")
+    assert mentions("call +39 333 123 4567", K.PHONE, "+393331234567")
+    assert mentions("call 333-123-4567 after 6", K.PHONE, "+393331234567")
+    assert not mentions("call +39 333 123 45678", K.PHONE, "+393331234567")
+    assert not mentions("order 12 and 3331234567 9", K.PHONE, "+3933312345")
+    assert not mentions("room 4567", K.PHONE, "+393331234567")

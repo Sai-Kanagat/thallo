@@ -36,6 +36,7 @@ from thallo.extensions.concierge.records import ConciergeHandover, HandoverState
 from thallo.extensions.newsletter.records import NewsletterDelivery, NewsletterSubscriber
 from thallo.extensions.privacy.records import SubjectKind
 from thallo.extensions.proof.records import BuyerNote, ProofGrant, ProofMaterial, ProofPiece
+from thallo.leads.desk import norm_email, norm_phone
 from thallo.leads.records import ConsentRecipient, ContactCandidate, LeadMessageSend, SendState
 from thallo.nurture.records import EnrolmentState, NurtureEnrolment
 
@@ -87,13 +88,29 @@ class Scope:
         return [r for r in self.tx.list_all(model) if getattr(r, attr) in ids] if ids else []
 
 
+_EMAIL_TOKEN = re.compile(r"[^\s@<>\"',;:()\[\]]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,24}")
+_PHONE_TOKEN = re.compile(r"\+?\d[\d\s().-]{4,}\d")
+NATIONAL_MIN = 9  # a number written without its country code still names one line from this many digits
+
+
 def mentions(text: str | None, kind: SubjectKind | None, value: str | None) -> bool:
-    """Does free text hold the identifier? Email: a case-insensitive substring. Phone: the digits."""
+    """Does free text hold the identifier as a whole token? Each email address or phone number in the text
+    is normalised and compared for equality, so erasing bo@x.it never touches jumbo@x.it. A phone number
+    written without its country code matches when its digits are the end of the subject's number."""
     if not text or kind is None or not value:
         return False
     if kind is SubjectKind.EMAIL:
-        return value in text.casefold()
-    return value.lstrip("+") in re.sub(r"\D", "", text)
+        return any(norm_email(t) == value for t in _EMAIL_TOKEN.findall(text))
+    want = value.lstrip("+")
+    for t in _PHONE_TOKEN.findall(text):
+        got = norm_phone(t)
+        if got is None:
+            continue
+        digits = got.lstrip("+")
+        if got == value or (not t.lstrip().startswith(("+", "00")) and len(digits) >= NATIONAL_MIN
+                            and want.endswith(digits)):
+            return True
+    return False
 
 
 # ---------------------------------------------------------------------------------------------- rules
