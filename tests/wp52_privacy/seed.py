@@ -114,7 +114,7 @@ def seed(tx, clock, tenant_id, user_id, *, email=EMAIL, phone=PHONE, name="Ada L
             person_id=person.id,
             consent_id=consent.id,
             recipient=email.casefold(),
-            token=hashlib.sha256(email.casefold().encode()).hexdigest(),
+            token=hashlib.sha256(nid().encode()).hexdigest(),
             **base,
         )
     )
