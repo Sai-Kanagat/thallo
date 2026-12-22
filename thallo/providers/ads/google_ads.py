@@ -21,7 +21,7 @@ from thallo.contracts import connection as c
 from thallo.contracts.enums import Capability, ConnectionMode
 from thallo.providers.ads.base import AdsFailed, AdsProvider, BaseSettings, rows_of
 
-BASE = "https://googleads.googleapis.com/v18/customers"
+BASE = "https://googleads.googleapis.com/v26/customers"
 
 
 class GoogleSettings(BaseSettings):
